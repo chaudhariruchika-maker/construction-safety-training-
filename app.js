@@ -137,6 +137,8 @@ const SKIP_START_OVERLAY = !!ROUTE_FLAGS.skipStartOverlay;
 const REALISTIC_RENDER_START = routeParams.get("realistic") === "1" || !!ROUTE_FLAGS.realisticRender;
 const FORCE_HAZARD_MODE_ON = !!ROUTE_FLAGS.forceHazardModeOn;
 const IS_CONSTRUCTION_PAGE = !!document.getElementById("lockMainHallBoundaryBtn");
+const IS_HOSTED_STUDENT_SITE = /onrender\.com|netlify\.app/i.test(typeof window !== "undefined" ? window.location.hostname : "")
+  || !!ROUTE_FLAGS.hostedStudentSite;
 const CONSTRUCTION_PERF_MODE = IS_CONSTRUCTION_PAGE && !liteDevelopedMode;
 /** Allow explicit defer flag, but do not disable movement by default on construction.html. */
 const DEFER_PLAYER_BOOT = !!ROUTE_FLAGS.deferPlayerBoot;
@@ -865,8 +867,88 @@ function startAdvancedModeWithPpeGate() {
   });
 }
 
+async function applyHostedStudentInteriorRoute({ announce = true } = {}) {
+  for (let i = 0; i < 90; i += 1) {
+    if (modelLoaded && loadedModel) {
+      const hasInterior = roomZones.some((z) =>
+        z.id === LOCKED_KITCHEN_FALLBACK_ZONE_ID
+        || z.id === LOCKED_MAIN_HALL_FALLBACK_ZONE_ID
+        || getHazardPresetKindForZone(z) === "kitchen"
+        || getHazardPresetKindForZone(z) === "main-hall",
+      );
+      if (hasInterior) break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  if (!loadedModel || !modelLoaded) {
+    if (announce) {
+      setStatus("Loading building model… kitchen hazards will appear when the model is ready.");
+    }
+    return false;
+  }
+
+  hazardMode = true;
+  refreshHazardModeUI();
+  applyConstructionHazardModeSideEffects();
+  setHazardTrainingMode("identify");
+  syncHazardTrainingModeUi();
+
+  const kitchenLocked = roomZones.find((z) => z.id === LOCKED_KITCHEN_FALLBACK_ZONE_ID);
+  const mainHallLocked = roomZones.find((z) => z.id === LOCKED_MAIN_HALL_FALLBACK_ZONE_ID);
+  const kitchenZone = kitchenLocked || roomZones.find((z) => getHazardPresetKindForZone(z) === "kitchen");
+  const interiorZone = kitchenZone || mainHallLocked || roomZones.find((z) => getHazardPresetKindForZone(z) === "main-hall");
+
+  if (kitchenLocked) {
+    applyRoomTagJump("level1-kitchen-locked");
+  } else if (interiorZone) {
+    activeRoomTagId = interiorZone.id === LOCKED_MAIN_HALL_FALLBACK_ZONE_ID ? "level1-main-hall" : "level1-kitchen";
+    if (roomTagSelectEl) roomTagSelectEl.value = activeRoomTagId;
+    setSelectedRoom(interiorZone.id, true);
+  }
+
+  if (interiorZone?.bounds) {
+    const center = interiorZone.bounds.getCenter(new THREE.Vector3());
+    if (useLiteCameraWithoutPlayer()) {
+      applyLiteCameraViewpoint(center.x, interiorZone.bounds.min.y + 0.05, center.z, interiorZone.name);
+    } else if (modelBounds && !modelBounds.isEmpty()) {
+      placeCameraForLevelOne(modelBounds);
+    }
+  } else if (modelBounds && !modelBounds.isEmpty()) {
+    placeCameraForLevelOne(modelBounds);
+  }
+
+  await ensureAutoPresetHazardsForSelectedRoom();
+  playerBootRequested = true;
+  ensurePlayerCharacterLoaded();
+  showRoomHazardListForZone(interiorZone || getRoomZoneForHazardUi());
+
+  await ensureRolePlayManifest();
+  setActiveRolePlayId("site_safety_route");
+  setISafeInstructorVisible(true);
+  updateTrainingWorkflowUi();
+  trackTrainingEventNow("training_route_ready", {
+    zoneId: interiorZone?.id || "",
+    zoneName: interiorZone?.name || "Interior training",
+    autoDetect: true,
+    hosted: true,
+  });
+  if (announce) {
+    setStatus(
+      interiorZone
+        ? `Training ready in ${interiorZone.name}. Building + hazards loaded — use WASD to walk and open the hazard list.`
+        : "Building model loaded. Select Kitchen or Main hall from the room list to start hazards.",
+    );
+  }
+  return !!interiorZone;
+}
+
 async function applyPersonalizedTrainingRoute({ announce = true } = {}) {
   if (currentGameMode !== "advanced") return false;
+
+  if (IS_HOSTED_STUDENT_SITE && IS_CONSTRUCTION_PAGE && !USE_WEB_LINK_TRAINING_SITE) {
+    return applyHostedStudentInteriorRoute({ announce });
+  }
 
   const exteriorReady = await waitForExteriorSceneReady();
   if (!exteriorReady) {
@@ -11174,7 +11256,9 @@ loader.load(
       if (isVoicePpeGateOpen()) {
         setStatus("Building model ready. Finish the PPE gate to enter the hazard site.");
       } else if (hasVoicePpeGateCleared() || MAIN_HALL_ONLY_MODE) {
-        if (!selectedRoomId && !hazardMode) {
+        if (IS_HOSTED_STUDENT_SITE && IS_CONSTRUCTION_PAGE && !USE_WEB_LINK_TRAINING_SITE) {
+          void applyHostedStudentInteriorRoute({ announce: hazards.length === 0 });
+        } else if (!selectedRoomId && !hazardMode) {
           void finishAdvancedTrainingBoot({ announce: false });
         }
       }
