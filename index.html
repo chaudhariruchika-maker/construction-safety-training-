@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>G-Model — main hall construction hazards</title>
+    <script>
+      if (/onrender\.com|netlify\.app/i.test(location.hostname) && !location.pathname.includes("construction.html")) {
+        location.replace("/construction.html" + location.search + location.hash);
+      }
+    </script>
     <style>
       * {
         box-sizing: border-box;
