@@ -173,8 +173,8 @@ const IFC_FILE_PATH = "./udayproject2.ifc";
 /** Precomputed (offline, from udayproject2.ifc) GlobalIds for IFCCOVERING (ceiling finish) and
  *  IFCROOF elements. Kept as a tiny JSON instead of fetching the 124MB raw IFC file at runtime. */
 const IFC_HIDDEN_CEILING_COVERING_IDS_PATH = "/config/ifc-hidden-ceiling-covering-ids.json";
-const IFC_WALL_TEXTURE_PATH = "/assets/textures/ifcwall.jpg";
-const IFC_WALL_TEXTURE_FALLBACK_PATH = "./assets/textures/ifcwall.jpg";
+const IFC_WALL_TEXTURE_PATH = "./assets/textures/ifcwall.jpg";
+const IFC_WALL_TEXTURE_DEPLOY_PATH = "/assets/textures/ifcwall.jpg";
 const IFC_HIDDEN_DOOR_ENTITY_IDS = Object.freeze([11264, 11753, 13693]);
 const IFC_HIDDEN_DOOR_MATCH_TOKENS = Object.freeze([
   "11264",
@@ -4794,95 +4794,54 @@ function makeArchitecturalMeshTransparent(object) {
 let sharedIfcWallTexture = null;
 let sharedIfcWallTexturePromise = null;
 
-function createProceduralIfcWallBrickTexture() {
-  const width = 1024;
-  const height = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    ctx.fillStyle = "#9a4a3a";
-    ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = "#d4b5a8";
-    ctx.lineWidth = 8;
-    const rowH = 64;
-    const brickW = 128;
-    for (let y = 0; y < height + rowH; y += rowH) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.stroke();
-      const offset = ((y / rowH) % 2) * (brickW / 2);
-      for (let x = -offset; x < width + brickW; x += brickW) {
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x, y + rowH);
-        ctx.stroke();
-      }
-    }
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(1, 1);
-  tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  tex.needsUpdate = true;
-  return tex;
-}
-
-function finalizeIfcWallTextureFromImage(rawTexture) {
-  try {
-    const image = rawTexture.image;
-    const srcW = image?.width || 0;
-    const srcH = image?.height || 0;
-    const maxSize = 1024;
-    const scale = srcW > 0 && srcH > 0 ? Math.min(1, maxSize / Math.max(srcW, srcH)) : 1;
-    const dstW = Math.max(1, Math.round(srcW * scale));
-    const dstH = Math.max(1, Math.round(srcH * scale));
-    const canvas = document.createElement("canvas");
-    canvas.width = dstW;
-    canvas.height = dstH;
-    const ctx = canvas.getContext("2d");
-    if (ctx && image) ctx.drawImage(image, 0, 0, dstW, dstH);
-    rawTexture.dispose();
-
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(1, 1);
-    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-    tex.needsUpdate = true;
-    return tex;
-  } catch (error) {
-    console.warn("IFC wall texture optimization failed:", error);
-    rawTexture.dispose?.();
-    return createProceduralIfcWallBrickTexture();
-  }
-}
-
 function getOptimizedIfcWallTexture() {
   if (sharedIfcWallTexture) return Promise.resolve(sharedIfcWallTexture);
   if (sharedIfcWallTexturePromise) return sharedIfcWallTexturePromise;
 
-  const texturePaths = [IFC_WALL_TEXTURE_PATH, IFC_WALL_TEXTURE_FALLBACK_PATH];
+  const texturePaths = [IFC_WALL_TEXTURE_PATH, IFC_WALL_TEXTURE_DEPLOY_PATH];
 
   sharedIfcWallTexturePromise = new Promise((resolve) => {
-    const finish = (tex) => {
-      sharedIfcWallTexture = tex || createProceduralIfcWallBrickTexture();
-      resolve(sharedIfcWallTexture);
+    const optimizeLoadedTexture = (rawTexture) => {
+      try {
+        const image = rawTexture.image;
+        const srcW = image?.width || 0;
+        const srcH = image?.height || 0;
+        const maxSize = 1024;
+        const scale = srcW > 0 && srcH > 0 ? Math.min(1, maxSize / Math.max(srcW, srcH)) : 1;
+        const dstW = Math.max(1, Math.round(srcW * scale));
+        const dstH = Math.max(1, Math.round(srcH * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = dstW;
+        canvas.height = dstH;
+        const ctx = canvas.getContext("2d");
+        if (ctx && image) ctx.drawImage(image, 0, 0, dstW, dstH);
+        rawTexture.dispose();
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        // UVs are already expressed in tile units per meter; keep texture repeat neutral.
+        tex.repeat.set(1, 1);
+        tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        tex.needsUpdate = true;
+        sharedIfcWallTexture = tex;
+        resolve(tex);
+      } catch (error) {
+        console.warn("IFC wall texture optimization failed:", error);
+        resolve(null);
+      }
     };
 
     const tryAt = (index) => {
       if (index >= texturePaths.length) {
-        finish(createProceduralIfcWallBrickTexture());
+        console.warn("IFC wall texture load failed — check assets/textures/ifcwall.jpg");
+        resolve(null);
         return;
       }
       textureLoader.load(
         texturePaths[index],
-        (rawTexture) => finish(finalizeIfcWallTextureFromImage(rawTexture)),
+        optimizeLoadedTexture,
         undefined,
         () => tryAt(index + 1),
       );
