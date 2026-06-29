@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)), "..");
 const dist = resolve(root, "dist");
 
-/** Root GLBs referenced by app.js — Vite does not copy these unless they live in public/. */
+/** Root GLBs referenced by app.js — also live in public/ for Vite copy. */
 const ROOT_ASSETS = [
   "model-light.glb",
   "player_worker_orange_vest.glb",
@@ -15,10 +15,12 @@ mkdirSync(dist, { recursive: true });
 
 let copied = 0;
 for (const name of ROOT_ASSETS) {
-  const src = resolve(root, name);
+  const fromPublic = resolve(root, "public", name);
+  const fromRoot = resolve(root, name);
+  const src = existsSync(fromPublic) ? fromPublic : fromRoot;
   const dest = resolve(dist, name);
   if (!existsSync(src)) {
-    console.warn(`[netlify] missing ${name} — skip`);
+    console.warn(`[deploy] missing ${name} — skip`);
     continue;
   }
   copyFileSync(src, dest);

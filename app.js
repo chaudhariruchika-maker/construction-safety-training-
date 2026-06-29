@@ -163,8 +163,8 @@ if (liteDevelopedMode) {
 }
 
 // Default to a lighter exported GLB for faster startup.
-const MODEL_PATH = "./model-light.glb";
-const PLAYER_PATH = "./player_worker_orange_vest.glb";
+const MODEL_PATH = "/model-light.glb";
+const PLAYER_PATH = "/player_worker_orange_vest.glb";
 /** Fallback when the player GLB has no walk clips (skinned walk cycle). */
 const PLAYER_WALK_FALLBACK_PATH = "/props/worker_taking_a_walk.glb";
 const IFC_FILE_PATH = "./udayproject2.ifc";
