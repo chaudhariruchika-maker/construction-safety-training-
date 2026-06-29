@@ -1,0 +1,381 @@
+{
+  "__schema": "gmodel-worker-ppe-training-v1",
+  "title": "Construction Worker PPE Training",
+  "description": "Role-based PPE matching content formatted to plug into the same quiz/modal technique used by construction.html.",
+  "commonPPE": [
+    "hard_hat",
+    "high_visibility_vest",
+    "safety_boots"
+  ],
+  "workers": [
+    {
+      "id": "electrician",
+      "name": "Electrician",
+      "listLabel": "Worker 1",
+      "title": "Electrician PPE check",
+      "helmetColor": "red",
+      "outfitColor": "blue",
+      "tool": "voltage_tester",
+      "workZone": "electrical_area",
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "insulated_gloves",
+        "safety_glasses"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "insulated_gloves",
+        "safety_glasses"
+      ],
+      "steps": [
+        "Check the worker role before allowing entry to the task area.",
+        "Confirm all common site PPE is worn correctly.",
+        "Verify the electrician has insulated gloves and eye protection before approaching live or exposed electrical work.",
+        "Allow the task only after the full PPE kit matches the role and work zone."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which PPE item is the most important role-specific item for this worker?",
+          "options": [
+            { "text": "Insulated gloves", "correct": true },
+            { "text": "Welding apron", "correct": false },
+            { "text": "Respirator mask", "correct": false },
+            { "text": "Knee pads", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which helmet color best matches this worker in your site system?",
+          "options": [
+            { "text": "Red", "correct": true },
+            { "text": "Blue", "correct": false },
+            { "text": "White", "correct": false },
+            { "text": "Yellow", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Where should this worker be sent after the PPE check passes?",
+          "options": [
+            { "text": "Electrical area", "correct": true },
+            { "text": "Painting area", "correct": false },
+            { "text": "Hot work area", "correct": false },
+            { "text": "Pipe fitting area", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Electrician needs insulated gloves and safety glasses before entering the electrical area."
+    },
+    {
+      "id": "plumber",
+      "name": "Plumber",
+      "listLabel": "Worker 2",
+      "title": "Plumber PPE check",
+      "helmetColor": "yellow",
+      "outfitColor": "dark_blue",
+      "tool": "pipe_wrench",
+      "workZone": "pipe_area",
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "gloves",
+        "goggles",
+        "knee_pads"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves",
+        "goggles"
+      ],
+      "steps": [
+        "Identify the plumbing task and work area before starting.",
+        "Confirm the worker has the common site PPE kit.",
+        "Check for gloves and goggles to protect from sharp edges, splash, and debris.",
+        "Release the worker to the pipe area only when the kit is complete."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which role-specific PPE pair best fits this worker?",
+          "options": [
+            { "text": "Gloves and goggles", "correct": true },
+            { "text": "Arc shield and insulated gloves", "correct": false },
+            { "text": "Welding helmet and leather apron", "correct": false },
+            { "text": "Respirator and paint coverall", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which tool is the best clue that this is the plumber?",
+          "options": [
+            { "text": "Pipe wrench", "correct": true },
+            { "text": "Voltage tester", "correct": false },
+            { "text": "Paint roller", "correct": false },
+            { "text": "Clipboard radio", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which zone should this worker enter after the PPE match is correct?",
+          "options": [
+            { "text": "Pipe area", "correct": true },
+            { "text": "Electrical area", "correct": false },
+            { "text": "Scaffold platform", "correct": false },
+            { "text": "Fire point", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Plumber needs gloves and goggles before entering the pipe area."
+    },
+    {
+      "id": "welder",
+      "name": "Welder",
+      "listLabel": "Worker 3",
+      "title": "Welder PPE check",
+      "helmetColor": "brown",
+      "outfitColor": "dark_brown",
+      "tool": "welding_torch",
+      "workZone": "hot_work_area",
+      "basicPPE": [
+        "hard_hat",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "welding_helmet",
+        "heat_resistant_gloves",
+        "welding_apron"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "safety_boots",
+        "welding_helmet",
+        "heat_resistant_gloves"
+      ],
+      "steps": [
+        "Check whether the task involves sparks, heat, or molten metal.",
+        "Confirm the worker has boots and head protection before entering the hot work zone.",
+        "Verify the welding helmet and heat-resistant gloves are equipped.",
+        "Clear the worker for hot work only when the special PPE is complete."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which PPE item should never be missing for this worker?",
+          "options": [
+            { "text": "Welding helmet", "correct": true },
+            { "text": "Knee pads", "correct": false },
+            { "text": "Respirator mask", "correct": false },
+            { "text": "Insulated gloves", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which work zone best matches this worker?",
+          "options": [
+            { "text": "Hot work area", "correct": true },
+            { "text": "Pipe area", "correct": false },
+            { "text": "Office area", "correct": false },
+            { "text": "Electrical area", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which tool best confirms this worker role?",
+          "options": [
+            { "text": "Welding torch", "correct": true },
+            { "text": "Paint roller", "correct": false },
+            { "text": "Voltage tester", "correct": false },
+            { "text": "Inspection pad", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Welder needs a welding helmet and heat-resistant gloves before entering the hot work area."
+    },
+    {
+      "id": "scaffolder",
+      "name": "Scaffolder",
+      "listLabel": "Worker 4",
+      "title": "Scaffolder PPE check",
+      "helmetColor": "blue",
+      "outfitColor": "orange",
+      "tool": "spanner",
+      "workZone": "scaffold_platform",
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "gloves",
+        "safety_glasses"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves",
+        "safety_glasses"
+      ],
+      "steps": [
+        "Confirm the worker is assigned to scaffold erection, access, or work-at-height inspection.",
+        "Verify the common site PPE is visible before approaching the platform.",
+        "Check for gloves and eye protection before handling scaffold parts, fittings, or debris near the edge.",
+        "Release the worker to the scaffold platform only when the full PPE kit matches the task."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which extra PPE pair best supports this worker on a scaffold route?",
+          "options": [
+            { "text": "Gloves and safety glasses", "correct": true },
+            { "text": "Welding helmet and apron", "correct": false },
+            { "text": "Insulated gloves and arc shield", "correct": false },
+            { "text": "Respirator and rain coat", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which work zone best matches this worker after the PPE check passes?",
+          "options": [
+            { "text": "Scaffold platform", "correct": true },
+            { "text": "Pipe area", "correct": false },
+            { "text": "Electrical area", "correct": false },
+            { "text": "Office area", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which visual clue best fits the scaffolder role in this training set?",
+          "options": [
+            { "text": "Spanner", "correct": true },
+            { "text": "Voltage tester", "correct": false },
+            { "text": "Welding torch", "correct": false },
+            { "text": "Clipboard radio", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Scaffolder needs gloves and safety glasses before entering the scaffold platform."
+    },
+    {
+      "id": "laborer",
+      "name": "Laborer",
+      "listLabel": "Worker 5",
+      "title": "Laborer PPE check",
+      "helmetColor": "yellow",
+      "outfitColor": "yellow",
+      "tool": "shovel",
+      "workZone": "general_site",
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "gloves"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves"
+      ],
+      "steps": [
+        "Check that the worker is assigned to general material handling or cleanup.",
+        "Confirm the common site PPE is present and visible.",
+        "Verify gloves are worn for lifting, handling, and site cleanup tasks.",
+        "Allow access to the general site zone only after the PPE check passes."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "What is the missing role-specific item if this worker has only the common PPE?",
+          "options": [
+            { "text": "Gloves", "correct": true },
+            { "text": "Welding helmet", "correct": false },
+            { "text": "Arc shield", "correct": false },
+            { "text": "Respirator", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which helmet color best identifies this worker in your site setup?",
+          "options": [
+            { "text": "Yellow", "correct": true },
+            { "text": "White", "correct": false },
+            { "text": "Green", "correct": false },
+            { "text": "Blue", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which tool is the best role clue here?",
+          "options": [
+            { "text": "Shovel", "correct": true },
+            { "text": "Pipe wrench", "correct": false },
+            { "text": "Tester", "correct": false },
+            { "text": "Clipboard", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Laborer needs gloves along with the basic site PPE before entering the site."
+    },
+    {
+      "id": "supervisor",
+      "name": "Supervisor",
+      "listLabel": "Worker 6",
+      "title": "Supervisor PPE check",
+      "helmetColor": "white",
+      "outfitColor": "white",
+      "tool": "radio",
+      "workZone": "all_areas",
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "safety_glasses",
+        "radio"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "safety_glasses"
+      ],
+      "steps": [
+        "Identify the worker as the supervisor before site entry.",
+        "Confirm the supervisor still wears the common site PPE like every other worker.",
+        "Check for safety glasses before inspection or walkthrough near active work.",
+        "Allow site access only when the supervisor PPE check is complete."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which helmet color most clearly marks the supervisor role?",
+          "options": [
+            { "text": "White", "correct": true },
+            { "text": "Yellow", "correct": false },
+            { "text": "Brown", "correct": false },
+            { "text": "Orange", "correct": false }
+          ]
+        },
+        {
+          "prompt": "What should players remember about the supervisor in this PPE game?",
+          "options": [
+            { "text": "The supervisor still needs the common site PPE", "correct": true },
+            { "text": "The supervisor can skip boots because they do not lift materials", "correct": false },
+            { "text": "The supervisor does not need head protection", "correct": false },
+            { "text": "The supervisor only needs a radio", "correct": false }
+          ]
+        },
+        {
+          "prompt": "Which item works best as a visual clue for this worker?",
+          "options": [
+            { "text": "Radio", "correct": true },
+            { "text": "Welding torch", "correct": false },
+            { "text": "Shovel", "correct": false },
+            { "text": "Paint roller", "correct": false }
+          ]
+        }
+      ],
+      "failMessage": "Supervisor still needs full basic site PPE and safety glasses before entering active work areas."
+    }
+  ]
+}

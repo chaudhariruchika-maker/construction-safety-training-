@@ -1,0 +1,22 @@
+{
+  "_comment": "Map hazard_id -> list of free-license GLB URLs to mirror locally. The first reachable URL wins. Replace with curated CC0 / Poly Haven / OpenGameArt entries as you collect them. The resolver falls back to procedural placeholders if every URL fails.",
+  "ladder": [],
+  "scaffold_plank": [],
+  "cement_bag": [],
+  "cable_cluster": [],
+  "bucket": [],
+  "helmet": [],
+  "cone": [],
+  "debris": [],
+  "fire_source": [],
+  "tool_grinder": [],
+  "open_pit": [],
+  "hazard_sign": [],
+  "wall_plaster_damage": [],
+  "exposed_brick": [],
+  "broken_ceiling_panel": [],
+  "exposed_framing": [],
+  "hanging_wire": [],
+  "material_stack": [],
+  "ppe_violation": []
+}

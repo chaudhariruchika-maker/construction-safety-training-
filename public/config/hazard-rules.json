@@ -1,0 +1,278 @@
+{
+  "__schema": "gmodel-hazard-rules-v1",
+  "categories": [
+    "structural",
+    "electrical",
+    "housekeeping",
+    "fall",
+    "fire",
+    "access",
+    "general"
+  ],
+  "severity_rank": {
+    "low": 1,
+    "medium": 2,
+    "high": 3,
+    "critical": 4
+  },
+  "allowed_subtypes": {
+    "structural": [
+      "lintel_damage",
+      "lintel_misaligned",
+      "slab_crack",
+      "ceiling_damage",
+      "wall_damage",
+      "spalling_concrete",
+      "exposed_rebar",
+      "false_ceiling_damage"
+    ],
+    "electrical": [
+      "open_distribution_panel",
+      "improper_wiring",
+      "exposed_cable",
+      "loose_wire_bundle"
+    ],
+    "housekeeping": [
+      "rubble_cluster",
+      "scattered_tools",
+      "scattered_fasteners",
+      "material_clutter",
+      "spill"
+    ],
+    "fall": [
+      "floor_opening",
+      "unsafe_ladder",
+      "unsafe_scaffold",
+      "unsafe_scaffold_plank"
+    ],
+    "fire": [
+      "flammable_storage",
+      "hot_work_exposure"
+    ],
+    "access": [
+      "blocked_path",
+      "blocked_exit"
+    ],
+    "general": [
+      "room_hazard"
+    ]
+  },
+  "subtype_rules": {
+    "lintel_damage": {
+      "category": "structural",
+      "label": "Structural defect - damaged lintel",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "lintel_misaligned": {
+      "category": "structural",
+      "label": "Structural defect - misaligned lintel",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "slab_crack": {
+      "category": "structural",
+      "label": "Structural defect - slab / ceiling crack zone",
+      "count_mode": "cluster",
+      "group_radius_m": 1.8,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "ceiling_damage": {
+      "category": "structural",
+      "label": "Structural defect - ceiling damage",
+      "count_mode": "cluster",
+      "group_radius_m": 1.8,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "wall_damage": {
+      "category": "structural",
+      "label": "Structural defect - wall damage / cracking",
+      "count_mode": "cluster",
+      "group_radius_m": 1.4,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "spalling_concrete": {
+      "category": "structural",
+      "label": "Structural defect - spalling concrete",
+      "count_mode": "cluster",
+      "group_radius_m": 1.3,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "exposed_rebar": {
+      "category": "structural",
+      "label": "Structural defect - exposed rebar",
+      "count_mode": "cluster",
+      "group_radius_m": 1.3,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "false_ceiling_damage": {
+      "category": "structural",
+      "label": "Damage - false ceiling / fallen tiles",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "open_distribution_panel": {
+      "category": "electrical",
+      "label": "Electrical hazard - open distribution panel",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "improper_wiring": {
+      "category": "electrical",
+      "label": "Electrical hazard - loose / improper wiring",
+      "count_mode": "cluster",
+      "group_radius_m": 1.7,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "exposed_cable": {
+      "category": "electrical",
+      "label": "Electrical hazard - exposed cable",
+      "count_mode": "cluster",
+      "group_radius_m": 1.5,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "loose_wire_bundle": {
+      "category": "electrical",
+      "label": "Electrical hazard - loose wire bundle",
+      "count_mode": "cluster",
+      "group_radius_m": 1.5,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "rubble_cluster": {
+      "category": "housekeeping",
+      "label": "Housekeeping hazard - rubble / broken material",
+      "count_mode": "cluster",
+      "group_radius_m": 1.3,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "scattered_tools": {
+      "category": "housekeeping",
+      "label": "Housekeeping hazard - scattered tools",
+      "count_mode": "cluster",
+      "group_radius_m": 1.1,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "scattered_fasteners": {
+      "category": "housekeeping",
+      "label": "Housekeeping hazard - scattered screws / fasteners",
+      "count_mode": "cluster",
+      "group_radius_m": 1.1,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "material_clutter": {
+      "category": "housekeeping",
+      "label": "Housekeeping hazard - unsafe material clutter",
+      "count_mode": "cluster",
+      "group_radius_m": 1.1,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "spill": {
+      "category": "housekeeping",
+      "label": "Slip hazard - spill / wet surface",
+      "count_mode": "cluster",
+      "group_radius_m": 1.0,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "floor_opening": {
+      "category": "fall",
+      "label": "Fall hazard - floor opening",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "critical",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "unsafe_ladder": {
+      "category": "fall",
+      "label": "Fall hazard - unsafe ladder",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "unsafe_scaffold": {
+      "category": "fall",
+      "label": "Fall hazard - unsafe scaffold",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "unsafe_scaffold_plank": {
+      "category": "fall",
+      "label": "Fall hazard - unsafe scaffold plank",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "blocked_path": {
+      "category": "access",
+      "label": "Access hazard - blocked path",
+      "count_mode": "cluster",
+      "group_radius_m": 1.0,
+      "default_severity": "medium",
+      "repair_needed": true,
+      "immediate_danger": false
+    },
+    "blocked_exit": {
+      "category": "access",
+      "label": "Access hazard - blocked exit",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "high",
+      "repair_needed": true,
+      "immediate_danger": true
+    },
+    "room_hazard": {
+      "category": "general",
+      "label": "Room hazard",
+      "count_mode": "single",
+      "group_radius_m": 0.0,
+      "default_severity": "medium",
+      "repair_needed": false,
+      "immediate_danger": false
+    }
+  }
+}

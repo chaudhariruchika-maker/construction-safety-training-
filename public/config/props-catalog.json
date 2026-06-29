@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "description": "Candidate paths under /public/props (relative to base). Copy assets into public/props using scripts/sync-props-from-reference.ps1.",
+  "entries": [
+    {
+      "id": "bunch_of_electric_wires",
+      "candidates": [
+        "bunch-of-electric-wires/scene.glb",
+        "bunch-of-electric-wires/model.glb",
+        "bunch_electric_wires/scene.glb",
+        "bunch_electric_wires/model.glb",
+        "wires.glb",
+        "wires.fbx"
+      ]
+    },
+    {
+      "id": "bunch_electric_wires",
+      "candidates": [
+        "bunch_electric_wires/scene.glb",
+        "bunch-of-electric-wires/scene.glb",
+        "wires.glb",
+        "wires.fbx"
+      ]
+    },
+    { "id": "metal_scaffolding", "candidates": ["metal_scaffolding/scene.glb", "metal_scaffolding/model.glb", "scaffold/scene.glb", "scaffold_zip/scene.glb"] },
+    { "id": "scaffold_zip", "candidates": ["scaffold_zip/scene.glb", "scaffold/scene.glb", "metal_scaffolding/scene.glb"] },
+    { "id": "metal_ladder_fbx", "candidates": ["metal_ladder.glb", "metal_ladder.fbx", "ladder-metal-4-mb/source/Metal ladder.fbx"] },
+    {
+      "id": "carpenters_workbench",
+      "candidates": ["bedroom_workbench/scene.glb", "bedroom_workbench/model.glb", "carpenters-workbench-2000x820x645/scene.glb"]
+    },
+    { "id": "oil_spill", "candidates": ["oil-spill/scene.glb", "oil-spill/model.glb", "oil_spill.obj"] },
+    { "id": "construction_rubble_scan", "candidates": ["construction-rubble-2-scaniverse-lidar/scene.glb", "construction-rubble/scene.glb"] },
+    { "id": "construction_rubble_zip", "candidates": ["construction-rubble/scene.glb", "construction-rubble-2-scaniverse-lidar/scene.glb"] },
+    { "id": "coiled_rope", "candidates": ["coiled-rope/scene.glb", "coiled-rope/model.glb"] },
+    { "id": "tools_pack", "candidates": ["tools_pack/scene.glb", "tools_pack/model.glb", "tools-pack/scene.glb"] },
+    { "id": "tools_pack_alt", "candidates": ["tools_pack/scene.glb", "tools_pack/model.glb", "tools-pack/scene.glb"] },
+    { "id": "screwdriver_highpoly", "candidates": ["screwdriver_highpoly/scene.glb", "screwdriver-highpoly/scene.glb"] },
+    { "id": "hand_saw", "candidates": ["hand-saw-larryboy-and-the-bad-apple/source/Hand Saw.obj"] },
+    { "id": "paint_bucket_red", "candidates": ["paint_bucket_red/scene.glb", "paint-bucket-game-ready-3d-prop/source/Paint Bucket.fbx"] },
+    { "id": "electrical_enclosure_box", "candidates": ["electrical-enclosure-box/scene.glb", "electric-box/scene.glb"] },
+    { "id": "electric_box", "candidates": ["electric-box/scene.glb", "electrical-enclosure-box/scene.glb"] },
+    { "id": "damaged_wall", "candidates": ["damaged-wall/scene.glb", "damaged-wall/source/SM_Wall_Damaged_2x1_A.obj"] },
+    {
+      "id": "screwdriver_with_plug",
+      "candidates": [
+        "screwdriver-with-plug-detailed-draft-xyz/scene.glb",
+        "screwdriver-with-plug-detailed-draft-xyz/model.glb",
+        "screwdriver_highpoly/scene.glb"
+      ]
+    },
+    {
+      "id": "worker_orange",
+      "candidates": ["worker_orange/scene.glb", "worker_orange/model.glb"]
+    },
+    {
+      "id": "male_worker_welder",
+      "candidates": ["009_male_worker_welder_02.glb", "low-poly_construction_workers_animated.glb"]
+    },
+    {
+      "id": "low_poly_construction_workers",
+      "candidates": ["low-poly_construction_workers_animated.glb"]
+    },
+    { "id": "safety_cone", "candidates": ["safety_cone.glb"] },
+    { "id": "worker_with_drill", "candidates": ["worker_chain_saw.glb", "worker_chain_saw (1).glb", "construction_worker_in_training.glb", "constructiin_worker_112.glb"] }
+  ]
+}

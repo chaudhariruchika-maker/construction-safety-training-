@@ -1,0 +1,15 @@
+{
+  "__schema": "gmodel-toilet-props-placement-v1",
+  "__comment": "Run window.correctToiletFromReference() in the viewer to regenerate transforms; then save this file from the download into public/config/.",
+  "roomName": "toilet",
+  "boundary": {
+    "zoneId": "gmodel-locked-toilet-v1",
+    "min": { "x": -5.964840812683105, "y": 0.07539999969303786, "z": -10.630821151733398 },
+    "max": { "x": -1.6732407093048098, "y": 2.8456000804901143, "z": -5.9616208839416505 }
+  },
+  "referenceImage": "E:\\G-Model\\TOILET.png",
+  "placementNotes": "Corrected using E:\\G-Model\\TOILET.png — WC / basin transforms are produced at runtime by correctToiletFromReference(); replace wc and basin below after a successful run.",
+  "wc": null,
+  "basin": null,
+  "savedAt": null
+}

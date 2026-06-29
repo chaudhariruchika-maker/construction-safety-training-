@@ -1,0 +1,86 @@
+# File produced by Open Asset Import Library (http://www.assimp.sf.net)
+# (assimp v3.1.243586452)
+
+newmtl Lavender
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0.5 0.5 0.5
+ke 0 0 0
+d 1
+Ns 1296
+illum 2
+
+newmtl barrel
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0 0 0
+ke 0 0 0
+d 1
+Ns 3600
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\oilBarrel\\OilBarrel_Base_Color.PNG
+map_ns D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\oilBarrel\\OilBarrel_Roughness.PNG
+
+newmtl grass_leaf
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0.5 0.5 0.5
+ke 0 0 0
+d 1
+Ns 1296
+illum 2
+
+newmtl ground
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0 0 0
+ke 0 0 0
+d 1
+Ns 3600
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\groundPlane\\scence_LP_ground_BaseColor.png
+map_ns D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\groundPlane\\scence_LP_ground_Roughness.png
+
+newmtl mushroom
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0 0 0
+ke 0 0 0
+d 1
+Ns 3600
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\mushroom\\mushroom_LP4_checker_BaseColor.png
+map_ns D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\mushroom\\mushroom_LP4_checker_Roughness.png
+
+newmtl pole
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0.5 0.5 0.5
+ke 0 0 0
+d 1
+Ns 900
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\pole\\pole_LP_pole_BaseColor.png
+map_ns D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\pole\\pole_LP_pole_Roughness.png
+
+newmtl rocks
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0.5 0.5 0.5
+ke 0 0 0
+d 1
+Ns 900
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\00_CustomMaterials\\Rock\\Grez Mountain Rock 01\\gray+mountain+rock-2048x2048.png
+
+newmtl water
+kd 0.8 0.8 0.8
+ka 1 1 1
+ks 0 0 0
+ke 0 0 0
+d 1
+Ns 3600
+illum 2
+map_kd D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\waterPlane\\scence_LP_water_BaseColor.png
+map_ns D:\\Userfiles\\OneDrive\\Design\\OilBarrel\\maps\\waterPlane\\scence_LP_water_Roughness.png
+

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G-Model — minimal GLB viewer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+        background: #111;
+        color: #e5e5e5;
+      }
+      #ui {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+        max-width: min(420px, calc(100vw - 24px));
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: rgba(20, 20, 20, 0.92);
+        border: 1px solid #333;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      #ui h1 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #ui label {
+        display: block;
+        margin-top: 8px;
+        color: #aaa;
+      }
+      #ui input[type="text"] {
+        width: 100%;
+        margin-top: 4px;
+        padding: 6px 8px;
+        border-radius: 4px;
+        border: 1px solid #444;
+        background: #1a1a1a;
+        color: #eee;
+      }
+      #ui .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      #ui button,
+      #ui a.btn {
+        cursor: pointer;
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 1px solid #555;
+        background: #2a2a2a;
+        color: #eee;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      #ui button:hover,
+      #ui a.btn:hover {
+        background: #363636;
+      }
+      #status {
+        margin-top: 10px;
+        color: #93c5fd;
+        word-break: break-all;
+      }
+      #canvas-host {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <h1>Minimal GLB viewer</h1>
+      <div class="row">
+        <a class="btn" href="./">Main hall construction</a>
+        <a class="btn" href="./construction-site.html">Construction (alias)</a>
+      </div>
+      <label for="modelUrl">Model URL (relative to site)</label>
+      <input id="modelUrl" type="text" spellcheck="false" placeholder="./model-light.glb" />
+      <div class="row">
+        <button id="loadUrlBtn" type="button">Load URL</button>
+        <label style="margin: 0">
+          <input id="filePick" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" />
+        </label>
+      </div>
+      <p style="margin: 8px 0 0; color: #888; font-size: 12px">
+        Query: <code>?MODEL_URL=./model-light.glb</code>
+      </p>
+      <div id="status">Ready.</div>
+    </div>
+    <div id="canvas-host"></div>
+    <script type="module" src="/src/glb-viewer.js"></script>
+  </body>
+</html>

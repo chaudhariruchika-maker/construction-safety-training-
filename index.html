@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G-Model — main hall construction hazards</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+        background: #0f1115;
+        color: #e8ecf4;
+      }
+      #ui {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+        max-width: min(480px, calc(100vw - 24px));
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: rgba(18, 22, 30, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      #ui h1 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      #ui code {
+        font-size: 11px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      #ui label {
+        display: block;
+        margin-top: 10px;
+        color: #9aa7bd;
+      }
+      #ui input[type="text"] {
+        width: 100%;
+        margin-top: 4px;
+        padding: 7px 9px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #121722;
+        color: #f2f5fb;
+      }
+      #ui input[type="range"] {
+        width: 100%;
+        margin-top: 6px;
+      }
+      #ui .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      #ui button,
+      #ui a.btn {
+        cursor: pointer;
+        padding: 7px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: #252d3d;
+        color: #eef3ff;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      #ui button:hover,
+      #ui a.btn:hover {
+        background: #323d54;
+      }
+      #status {
+        display: none;
+        margin-top: 12px;
+        color: #7eb8ff;
+        word-break: break-word;
+        font-size: 12px;
+      }
+      #canvas-host {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+      .muted {
+        color: #7f8ca3;
+        font-size: 11px;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <h1>G-Model · main hall construction site</h1>
+      <div>
+        Assets: <code>/props/</code> · catalog <code>/config/props-catalog.json</code> ·
+        <a class="btn" href="./minimal.html">Minimal GLB</a>
+        <a class="btn" href="./construction-safety-training.html">Safety training demo</a>
+      </div>
+      <label for="modelUrl">MODEL_URL</label>
+      <input id="modelUrl" type="text" spellcheck="false" placeholder="./model-light.glb" />
+      <div class="row">
+        <button id="loadUrlBtn" type="button">Load GLB</button>
+        <label style="margin: 0">
+          <input id="filePick" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" />
+        </label>
+      </div>
+      <label for="roomFrac">Room bbox shrink (fraction per side): <span id="roomFracLabel"></span></label>
+      <input id="roomFrac" type="range" min="0.05" max="0.32" step="0.005" value="0.11" />
+      <div class="muted">Raycasts snap floor and walls inside this hull; tune before placing hazards.</div>
+      <div class="row">
+        <label style="margin: 0; display: flex; gap: 6px; align-items: center; color: #c9d6ee">
+          <input id="showBoundary" type="checkbox" checked /> Show room boundary
+        </label>
+        <label style="margin: 0; display: flex; gap: 6px; align-items: center; color: #c9d6ee">
+          <input id="autoHazards" type="checkbox" /> Auto-place hazards on load
+        </label>
+      </div>
+      <div class="row">
+        <button id="recomputeZoneBtn" type="button">Recompute room zone</button>
+        <button id="placeHazardsBtn" type="button">Place hazards</button>
+      </div>
+      <div class="row">
+        <button id="reloadHazardsBtn" type="button">Reload hazards</button>
+        <button id="toggleHazardVisibilityBtn" type="button">Toggle hazards</button>
+      </div>
+      <div id="status">Initializing…</div>
+    </div>
+    <div id="canvas-host"></div>
+    <script type="module" src="/src/construction-site.js"></script>
+  </body>
+</html>

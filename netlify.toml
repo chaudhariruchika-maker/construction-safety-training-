@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+# Training site entry — share https://YOUR-SITE.netlify.app/
+[[redirects]]
+  from = "/"
+  to = "/construction.html"
+  status = 302
+
+[[headers]]
+  for = "/*.glb"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

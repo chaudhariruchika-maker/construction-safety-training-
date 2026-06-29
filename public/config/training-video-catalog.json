@@ -1,0 +1,40 @@
+{
+  "__schema": "gmodel-training-video-catalog/v1",
+  "videos": [
+    {
+      "id": "scaffold-safety",
+      "title": "Scaffold platform and guardrail safety",
+      "keywords": ["scaffold", "guardrail", "platform", "plank", "fall"],
+      "videoUrl": "/videos/broken_ceiling_solution.mp4",
+      "resourceUrl": "https://www.osha.gov/etools/scaffolding"
+    },
+    {
+      "id": "housekeeping-spill",
+      "title": "Spill control and walking route housekeeping",
+      "keywords": ["spill", "wet", "housekeeping", "slip", "walkway", "barricade"],
+      "videoUrl": "/videos/chemical_spill_solution.mp4",
+      "resourceUrl": "https://www.osha.gov/etools/construction/"
+    },
+    {
+      "id": "ladder-safety",
+      "title": "Ladder setup and work-at-height access",
+      "keywords": ["ladder", "fall", "height", "three-point"],
+      "videoUrl": "/videos/loose_wire_solution.mp4",
+      "resourceUrl": "https://www.osha.gov/fall-protection/construction"
+    },
+    {
+      "id": "electrical-panel",
+      "title": "Open panel isolation and electrical safety",
+      "keywords": ["electrical", "panel", "shock", "energized", "lockout"],
+      "videoUrl": "/videos/electrical_board_solution.mp4",
+      "resourceUrl": "https://www.osha.gov/electrical"
+    },
+    {
+      "id": "ppe-basics",
+      "title": "Site PPE basics before entry",
+      "keywords": ["ppe", "helmet", "boots", "vest", "gloves", "glasses"],
+      "videoUrl": "/videos/chemical_spill_solution.mp4",
+      "resourceUrl": "https://www.osha.gov/personal-protective-equipment/construction"
+    }
+  ]
+}

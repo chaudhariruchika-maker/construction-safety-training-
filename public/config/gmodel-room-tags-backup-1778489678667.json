@@ -1,0 +1,53 @@
+{
+  "__schema": "gmodel-room-tag-backup-v1",
+  "__savedAt": "2026-05-11T08:54:38.660Z",
+  "__activeTagId": "level1-toilet-locked",
+  "exterior": {
+    "x": -5.554,
+    "y": 0.935,
+    "z": 13.104,
+    "isSet": true
+  },
+  "level1-main-hall": {
+    "x": -11.066,
+    "y": 0.786,
+    "z": -8.563,
+    "isSet": true
+  },
+  "level1-kitchen": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "isSet": true
+  },
+  "level1-kitchen-locked": {
+    "x": -3.898,
+    "y": 0.786,
+    "z": -1.975,
+    "isSet": true
+  },
+  "level1-bedroom": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "isSet": true
+  },
+  "level1-bedroom1-locked": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "isSet": false
+  },
+  "level1-toilet-locked": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "isSet": false
+  },
+  "level1-toilet": {
+    "x": -2.931,
+    "y": 0,
+    "z": -4.543,
+    "isSet": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "__schema": "gmodel-main-hall-boundary-lock-v1",
+  "savedAt": "2026-05-10T09:09:21.534Z",
+  "zoneId": "gmodel-locked-main-hall-v1",
+  "copiedFromZoneId": "obstacle-zone-1778404138802",
+  "matchRoomNameIncludes": "Detected Room",
+  "min": {
+    "x": -15.602320938110351,
+    "y": 0.07539999969303719,
+    "z": -10.630821151733398
+  },
+  "max": {
+    "x": -7.89804084777832,
+    "y": 2.921800088882448,
+    "z": -3.6756208705902096
+  }
+}

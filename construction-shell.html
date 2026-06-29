@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Construction Shell</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+        background: #0d1217;
+        color: #edf2f7;
+      }
+      #canvas-host {
+        width: 100vw;
+        height: 100vh;
+      }
+      .hud {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 20;
+        width: min(380px, calc(100vw - 24px));
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(13, 18, 23, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+      }
+      .hud h1 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+      .hud p {
+        margin: 0;
+        color: #b2bdc9;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .hud input[type="text"] {
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #17202a;
+        color: #edf2f7;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      button,
+      a.btn {
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #273445;
+        color: #edf2f7;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      button:hover,
+      a.btn:hover {
+        background: #33465d;
+      }
+      .inline {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 12px;
+        color: #d8e1eb;
+      }
+      .tiny {
+        color: #8fa1b3;
+        font-size: 12px;
+      }
+      #roomFrac {
+        flex: 1 1 150px;
+      }
+      #status {
+        margin-top: 10px;
+        color: #7ec8ff;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hud">
+      <h1>Construction Shell</h1>
+      <p>Fast startup link: full model, no shadows, no video flow, and hazard systems only when you request them.</p>
+      <input id="modelUrl" type="text" spellcheck="false" placeholder="./model-light.glb" />
+      <div class="row">
+        <button id="loadModelBtn" type="button">Load model</button>
+        <button id="loadHazardsBtn" type="button">Load OSHA hazards</button>
+        <button id="resetViewBtn" type="button">Reset view</button>
+      </div>
+      <div class="row">
+        <label class="inline">
+          <input id="showBoundary" type="checkbox" checked />
+          Show boundary
+        </label>
+      </div>
+      <div class="row">
+        <span class="tiny">Room fit</span>
+        <input id="roomFrac" type="range" min="0.05" max="0.32" step="0.005" value="0.11" />
+        <span id="roomFracLabel" class="tiny">0.110</span>
+      </div>
+      <div class="row">
+        <a class="btn" href="./construction.html">Open full construction page</a>
+      </div>
+      <div id="status">Booting lightweight shell...</div>
+    </div>
+    <div id="canvas-host"></div>
+    <script type="module" src="/src/construction-shell.js"></script>
+  </body>
+</html>

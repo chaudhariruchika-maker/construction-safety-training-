@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+**/__pycache__/
+*.pyc
+tmp/
+Reference data/
+workspace_write_test.tmp
+.claude/

@@ -1,0 +1,17 @@
+{
+  "__schema": "gmodel-toilet-boundary-lock-v1",
+  "__comment": "Default Level 1 Bedroom1 locked boundary (yellow box). zoneId must stay gmodel-locked-toilet-v1 for stable reload; file path is legacy.",
+  "savedAt": "2026-05-10T01:43:59.746Z",
+  "zoneId": "gmodel-locked-toilet-v1",
+  "matchRoomNameIncludes": "",
+  "min": {
+    "x": -5.964840812683105,
+    "y": 0.07539999969303786,
+    "z": -10.630821151733398
+  },
+  "max": {
+    "x": -1.6732407093048098,
+    "y": 2.8456000804901143,
+    "z": -5.9616208839416505
+  }
+}

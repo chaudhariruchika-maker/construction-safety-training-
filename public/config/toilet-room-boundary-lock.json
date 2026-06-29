@@ -1,0 +1,16 @@
+{
+  "__schema": "gmodel-toilet-room-boundary-lock-v1",
+  "savedAt": "2026-05-10T08:02:41.174Z",
+  "zoneId": "obstacle-zone-1778400153333",
+  "matchRoomNameIncludes": "Detected Room",
+  "min": {
+    "x": -3.7788407039642333,
+    "y": 0.07539999969303697,
+    "z": -5.601621074676514
+  },
+  "max": {
+    "x": -1.700440721511841,
+    "y": 2.9218000888824474,
+    "z": -3.4527803230285645
+  }
+}

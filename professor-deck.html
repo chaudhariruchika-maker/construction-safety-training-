@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFC-Grounded AI Training Framework — Research Deck</title>
+<style>
+  :root {
+    --accent: #1a6fbf;
+    --accent2: #e65c00;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5a6072;
+    --border: #d0d7e8;
+    --tag: #e8f0fe;
+    --tagtext: #1a6fbf;
+    --green: #1a7a4a;
+    --red: #c0392b;
+    --yellow: #b7860b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: #1a1a2e; color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px; z-index: 100; font-size: 13px;
+  }
+  .nav-title { font-weight: 700; letter-spacing: 0.5px; font-size: 14px; }
+  .nav-controls { display: flex; gap: 10px; align-items: center; }
+  .nav-controls button {
+    background: var(--accent); border: none; color: #fff;
+    padding: 5px 14px; border-radius: 4px; cursor: pointer;
+    font-size: 13px; font-weight: 600;
+  }
+  .nav-controls button:hover { background: #1559a0; }
+  #slide-counter { font-size: 13px; color: #aab; min-width: 60px; text-align: center; }
+
+  /* SLIDE CONTAINER */
+  .slides-wrapper {
+    margin-top: 50px;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 32px 16px 60px;
+  }
+  .slide {
+    display: none;
+    width: 100%; max-width: 860px;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 4px 24px rgba(26,111,191,0.09);
+    padding: 44px 52px;
+    min-height: 480px;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-num {
+    position: absolute; top: 18px; right: 24px;
+    font-size: 12px; color: var(--muted); font-weight: 600;
+    background: var(--tag); padding: 2px 10px; border-radius: 20px;
+  }
+
+  /* TYPOGRAPHY */
+  .slide-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  h1.slide-title {
+    font-size: 26px; font-weight: 800; color: var(--text);
+    line-height: 1.25; margin-bottom: 6px;
+  }
+  h2.slide-title {
+    font-size: 22px; font-weight: 700; color: var(--text);
+    line-height: 1.3; margin-bottom: 20px;
+  }
+  .subtitle {
+    font-size: 14px; color: var(--muted); margin-bottom: 28px;
+  }
+  p { font-size: 15px; line-height: 1.7; color: var(--text); margin-bottom: 12px; }
+  .highlight { color: var(--accent); font-weight: 700; }
+  .highlight2 { color: var(--accent2); font-weight: 700; }
+
+  /* SCRIPT BOX */
+  .script-box {
+    margin-top: auto; padding-top: 20px;
+    border-top: 1.5px dashed var(--border);
+  }
+  .script-label {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .script-text {
+    font-size: 13px; color: #444; line-height: 1.65;
+    font-style: italic; background: #f8f9fd; padding: 10px 14px;
+    border-radius: 6px; border-left: 3px solid var(--accent);
+  }
+
+  /* CARDS GRID */
+  .cards { display: grid; gap: 14px; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card {
+    background: var(--tag); border-radius: 8px;
+    padding: 14px 16px; border: 1px solid var(--border);
+  }
+  .card-head {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .card-body { font-size: 14px; color: var(--text); line-height: 1.55; }
+
+  /* LIST */
+  ul.deck-list { padding-left: 18px; }
+  ul.deck-list li {
+    font-size: 14.5px; line-height: 1.7; color: var(--text);
+    margin-bottom: 6px;
+  }
+  ul.deck-list li::marker { color: var(--accent); }
+
+  /* FLOW */
+  .flow {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; margin: 18px 0;
+  }
+  .flow-item {
+    background: var(--accent); color: #fff;
+    padding: 7px 14px; border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+  }
+  .flow-arrow {
+    font-size: 18px; color: var(--accent); font-weight: 700;
+  }
+  .flow-item.alt { background: var(--accent2); }
+  .flow-item.green { background: var(--green); }
+  .flow-item.gray { background: var(--muted); }
+
+  /* TABLE */
+  .deck-table {
+    width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px;
+  }
+  .deck-table th {
+    background: var(--accent); color: #fff; text-align: left;
+    padding: 9px 12px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .deck-table td {
+    padding: 8px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: top; line-height: 1.5;
+  }
+  .deck-table tr:nth-child(even) td { background: #f4f7fd; }
+  .deck-table tr:hover td { background: #eaf0fb; }
+  .badge {
+    display: inline-block; padding: 1px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+  }
+  .badge-red { background: #fde8e6; color: var(--red); }
+  .badge-green { background: #e6f7ee; color: var(--green); }
+  .badge-yellow { background: #fdf6e3; color: var(--yellow); }
+  .badge-blue { background: var(--tag); color: var(--accent); }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px; height: 4px; background: var(--accent);
+    border-radius: 2px; margin: 12px 0 20px;
+  }
+
+  /* COVER SLIDE */
+  .cover-author {
+    margin-top: 28px; font-size: 13.5px; color: var(--muted); line-height: 1.9;
+  }
+  .cover-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .cover-tag {
+    background: var(--tag); color: var(--tagtext);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+  }
+
+  /* STEP FLOW (vertical) */
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .step-num {
+    min-width: 28px; height: 28px;
+    background: var(--accent); color: #fff;
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 800; font-size: 13px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-content { font-size: 14px; line-height: 1.6; }
+  .step-content strong { color: var(--accent); }
+
+  /* VALIDATION GRID */
+  .val-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .val-block {
+    border-radius: 8px; padding: 16px;
+    border: 1.5px solid var(--border);
+  }
+  .val-block.tech { border-color: var(--accent); background: #f0f5ff; }
+  .val-block.learn { border-color: var(--accent2); background: #fff6f0; }
+  .val-block-title {
+    font-size: 13px; font-weight: 700; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .val-block.tech .val-block-title { color: var(--accent); }
+  .val-block.learn .val-block-title { color: var(--accent2); }
+  .val-block ul { padding-left: 16px; }
+  .val-block ul li { font-size: 13px; margin-bottom: 5px; line-height: 1.55; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .col-box {
+    border: 1.5px solid var(--border); border-radius: 8px; padding: 16px;
+  }
+  .col-box-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; margin-bottom: 10px;
+  }
+  .col-box.basic .col-box-title { color: var(--muted); }
+  .col-box.advanced .col-box-title { color: var(--accent2); }
+
+  /* CONTRIBUTION */
+  .contrib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .contrib-item {
+    background: var(--tag); border-radius: 8px; padding: 14px 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .contrib-item.next { border-color: var(--accent2); background: #fff6f0; }
+  .contrib-item-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .contrib-item.next .contrib-item-title { color: var(--accent2); }
+  .contrib-item p { font-size: 13px; margin: 0; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    display: flex; justify-content: center; gap: 12px;
+    padding: 12px 0 24px;
+  }
+  .bottom-nav button {
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--text); padding: 7px 22px; border-radius: 6px;
+    cursor: pointer; font-size: 14px; font-weight: 600;
+    transition: all 0.15s;
+  }
+  .bottom-nav button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* DOTS */
+  .dots {
+    display: flex; justify-content: center; gap: 6px; padding: 8px 0;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); cursor: pointer; transition: background 0.2s;
+  }
+  .dot.active { background: var(--accent); }
+
+  @media (max-width: 640px) {
+    .slide { padding: 28px 20px; min-height: 0; }
+    .cards-2, .cards-3, .two-col, .val-grid, .contrib-grid { grid-template-columns: 1fr; }
+    h1.slide-title { font-size: 20px; }
+    h2.slide-title { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-title">IFC-Grounded AI Training Framework</div>
+  <div class="nav-controls">
+    <button onclick="changeSlide(-1)">&#8592; Prev</button>
+    <span id="slide-counter">1 / 15</span>
+    <button onclick="changeSlide(1)">Next &#8594;</button>
+  </div>
+</div>
+
+<div class="slides-wrapper">
+
+  <!-- SLIDE 1: Cover -->
+  <div class="slide active" id="slide-1">
+    <div class="slide-num">1 / 15</div>
+    <div class="slide-label">Research Proposal</div>
+    <h1 class="slide-title">An IFC-Grounded Web-Based AI Training Framework for Construction Hazard Recognition and Rule-Governed Mitigation</h1>
+    <div class="divider"></div>
+    <div class="cover-author">
+      Presented to: <strong>Prof. [Name]</strong><br>
+      Department of Civil / Construction Engineering<br>
+      June 2026
+    </div>
+    <div class="cover-tags">
+      <span class="cover-tag">IFC / BIM</span>
+      <span class="cover-tag">Construction Safety</span>
+      <span class="cover-tag">AI Guidance</span>
+      <span class="cover-tag">Web Training</span>
+      <span class="cover-tag">Rule-Based Mitigation</span>
+      <span class="cover-tag">Learning Analytics</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Good morning Sir. My topic combines IFC/BIM spatial context, non-immersive web training, AI-supported guidance, and rule-governed hazard mitigation into one integrated framework. I will walk through the problem, my gap, the system design, and the validation plan in 15 slides."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Why this topic? -->
+  <div class="slide" id="slide-2">
+    <div class="slide-num">2 / 15</div>
+    <div class="slide-label">Motivation</div>
+    <h2 class="slide-title">Why This Topic?</h2>
+    <div class="cards cards-2">
+      <div class="card">
+        <div class="card-head">Current Reality</div>
+        <div class="card-body">Construction safety training is mostly <strong>passive</strong> — videos, manuals, lectures. Workers read about hazards rather than experiencing and deciding about them.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">The Gap</div>
+        <div class="card-body">Students and workers get <strong>little realistic hazard practice</strong> — they are not asked to identify a hazard, select a control, and receive rule-based feedback before entering a real site.</div>
+      </div>
+    </div>
+    <p style="margin-top:18px;">Global statistics show <span class="highlight">construction accounts for ~20% of all occupational fatalities</span>, yet pre-site competency checks rarely test active hazard recognition in a meaningful spatial context.</p>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, my interest came from the observation that most safety training is consumption-based, not decision-based. A worker watches a video but never practices: 'here is the scene — identify the hazard, pick the control, and justify it.' That active loop, grounded in a real building model, is what my system tries to provide."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Problem -->
+  <div class="slide" id="slide-3">
+    <div class="slide-num">3 / 15</div>
+    <div class="slide-label">Problem Statement</div>
+    <h2 class="slide-title">The Problem — Five Isolated Pieces</h2>
+    <p>Existing tools handle each capability <strong>separately</strong>. There is no single system that connects them end-to-end for training:</p>
+    <div class="cards cards-3" style="margin-top:14px;">
+      <div class="card">
+        <div class="card-head">BIM / IFC Data</div>
+        <div class="card-body">Building geometry and spatial context exist in IFC files but are rarely used in training simulations.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">AI Guidance</div>
+        <div class="card-body">LLM-based chat or hints exist in isolation — not connected to a spatial hazard scene.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Hazard Logic</div>
+        <div class="card-body">Hazard definitions and OSHA rules are in documents — not enforced programmatically during training.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Corrective Action</div>
+        <div class="card-body">Workers may know what is wrong but lack a structured, rule-checked path to select and confirm the correct control measure.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Score / Report</div>
+        <div class="card-body">No integrated analytics: which hazards were missed, how long, which controls were chosen incorrectly.</div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"The core problem is fragmentation. IFC sits in BIM tools, AI sits in chatbots, hazard rules sit in PDFs, and scores are not tracked. My goal is to connect these five into one browser-based training loop."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: How I came up with this idea -->
+  <div class="slide" id="slide-4">
+    <div class="slide-num">4 / 15</div>
+    <div class="slide-label">Idea Origin</div>
+    <h2 class="slide-title">How I Arrived at This Idea</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Literature review:</strong> I read papers on AI-based safety training (Li et al., 2022), VR hazard recognition (Sacks et al., 2013), and BIM-integrated safety (Zhang et al., 2015).</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Observation:</strong> VR systems require expensive hardware. Web-based systems exist but mostly show 2D scenes, not IFC-derived 3D spatial context.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Gap found:</strong> None of the reviewed systems combined IFC spatial context + web delivery + rule-based mitigation check + AI hint + analytics together in one workflow.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Decision:</strong> Build a non-immersive, browser-based system that uses IFC as its scene foundation, enforces OSHA-style rules programmatically, and tracks learning analytics.</div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, I did not start from the technology. I started from papers, found that IFC and web training and rule-checked mitigation have never been combined, and built my idea around closing that specific gap."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Research Gap -->
+  <div class="slide" id="slide-5">
+    <div class="slide-num">5 / 15</div>
+    <div class="slide-label">Research Gap</div>
+    <h2 class="slide-title">What Is Missing in Current Systems?</h2>
+    <div class="two-col">
+      <div class="col-box basic">
+        <div class="col-box-title" style="color:var(--accent)">What Exists</div>
+        <ul class="deck-list">
+          <li>AI chatbots that explain safety rules</li>
+          <li>VR walkthroughs that show hazards visually</li>
+          <li>BIM viewers for design review (not training)</li>
+          <li>Quiz tools that test knowledge passively</li>
+          <li>Some systems with scoring (right/wrong)</li>
+        </ul>
+      </div>
+      <div class="col-box advanced">
+        <div class="col-box-title" style="color:var(--red)">What Is Missing</div>
+        <ul class="deck-list">
+          <li>IFC-derived spatial context driving hazard placement</li>
+          <li>Rule-governed, step-by-step corrective action check</li>
+          <li>AI guidance that is <em>advisory</em>, not decision-maker</li>
+          <li>Integrated analytics per hazard, per user, per session</li>
+          <li>All of the above in a single browser-based loop</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:16px;"><span class="highlight2">Core gap:</span> Systems show hazards <em>or</em> provide AI explanations, but do not enforce stored rule-checks on corrective actions and do not produce structured analytics — all within an IFC-grounded scene.</p>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"The gap is not just missing AI or missing VR — the gap is that no system grounds hazard training in IFC spatial data, enforces rules on the learner's chosen action, and produces analytics, all together."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Research Objective -->
+  <div class="slide" id="slide-6">
+    <div class="slide-num">6 / 15</div>
+    <div class="slide-label">Research Objective</div>
+    <h2 class="slide-title">What This System Must Achieve</h2>
+    <div class="cards" style="grid-template-columns:1fr;gap:10px;margin-bottom:16px;">
+      <div class="card">
+        <div class="card-head">Objective 1 — Spatial Hazard Environment</div>
+        <div class="card-body">Render a 3D IFC-based worksite in the browser where hazards are positioned using actual room/object/zone data from the IFC file.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Objective 2 — Active Hazard Identification</div>
+        <div class="card-body">The user must identify hazards by clicking on objects in the scene — not a passive observation.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Objective 3 — Rule-Governed Corrective Action</div>
+        <div class="card-body">For each identified hazard, the user selects a corrective action. The system checks it against a stored rule table (OSHA-aligned).</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Objective 4 — AI Guidance (Advisory Only)</div>
+        <div class="card-body">AI provides contextual hints and explanations. Pass/fail is always determined by the rule engine, not by the AI.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Objective 5 — Score, Report, Analytics</div>
+        <div class="card-body">Each session produces a score and a structured report: hazards found, controls chosen, time taken, improvement areas.</div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, these five objectives map directly onto the five fragmented pieces I showed earlier. The system design is built to satisfy all five in one workflow."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: System Architecture -->
+  <div class="slide" id="slide-7">
+    <div class="slide-num">7 / 15</div>
+    <div class="slide-label">System Architecture</div>
+    <h2 class="slide-title">Proposed Architecture — Six Layers</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Browser UI Layer</strong> — HTML/CSS/JS interface: profile, PPE gate, navigation, hazard interaction, report view.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>3D Scene Layer (Three.js)</strong> — Renders the IFC model in the browser; handles camera, lighting, raycasting for click detection.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>IFC Semantic Layer</strong> — Parses IFC file metadata: room names, object types, zones, spatial relationships. Drives contextual hazard placement.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Hazard / Rule Layer</strong> — Stores hazard catalog and rule table. Validates user-selected corrective actions against OSHA-aligned rules.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>AI / Voice Layer</strong> — Claude / LLM API provides explanations and hints on demand. Voice input optional. AI does not override rule decisions.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content"><strong>Analytics / Report Layer</strong> — SQLite/backend stores session data; generates per-session score and structured improvement report.</div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"The architecture is layered so each concern is separate. The IFC layer feeds the scene, the rule layer enforces correctness, and the AI layer only advises. Nothing in the AI layer can bypass the rule layer."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: System Workflow -->
+  <div class="slide" id="slide-8">
+    <div class="slide-num">8 / 15</div>
+    <div class="slide-label">System Workflow</div>
+    <h2 class="slide-title">Step-by-Step Training Workflow</h2>
+    <div class="flow">
+      <div class="flow-item">User Profile</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">PPE Gate</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">IFC / Zone Load</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">Hazard Registration</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item alt">Identify Mode</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item alt">Control Mode</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item green">Score / Report</div>
+    </div>
+    <div class="cards" style="grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;">
+      <div class="card">
+        <div class="card-head">Setup Phase</div>
+        <div class="card-body"><strong>Profile:</strong> name, role, route (basic/advanced).<br><strong>PPE Gate:</strong> confirm correct PPE before entering the scene.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Scene Phase</div>
+        <div class="card-body"><strong>IFC/Zone:</strong> load the building model and activate hazards for the selected zone.<br><strong>Registration:</strong> system places hazards in spatial context.</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Training Phase</div>
+        <div class="card-body"><strong>Identify:</strong> user clicks hazards in the 3D scene.<br><strong>Control:</strong> user selects corrective action → rule-check → AI hint if needed.</div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"The workflow is linear but branching. A user on the basic route stops after PPE readiness. Advanced users go through the full identify → control → rule-check loop and receive a scored report."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: Why IFC? -->
+  <div class="slide" id="slide-9">
+    <div class="slide-num">9 / 15</div>
+    <div class="slide-label">Design Decision</div>
+    <h2 class="slide-title">Why IFC as the Scene Foundation?</h2>
+    <div class="two-col">
+      <div>
+        <p><span class="highlight">Without IFC:</span> Hazards are placed arbitrarily in a generic 3D scene. The learner cannot reason about spatial context — "why is this wire exposed here and not there?"</p>
+        <p><span class="highlight2">With IFC:</span> The system knows room type (electrical room, corridor, scaffold bay), object type (wall, slab, MEP element), and spatial relationships. Hazards are placed where they make contextual sense.</p>
+        <div class="cards" style="margin-top:14px;">
+          <div class="card">
+            <div class="card-head">IFC Gives Us</div>
+            <div class="card-body">
+              Room names and types &nbsp;·&nbsp; Object semantic tags &nbsp;·&nbsp;
+              Zone boundaries &nbsp;·&nbsp; Spatial adjacency &nbsp;·&nbsp;
+              Material types (for wet floor, electrical, scaffold decisions)
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="height:100%;">
+          <div class="card-head">Example: Exposed Wire Hazard</div>
+          <div class="card-body">
+            <p><strong>Without IFC:</strong> Wire object placed randomly, no context.</p>
+            <p><strong>With IFC:</strong> System queries: zone = electrical room → IFC object = IfcCableSegment → adjacent to IfcWallStandardCase → worker zone confirmed → hazard placed logically.</p>
+            <p>The learner practices reasoning about spatial context, not just visual recognition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"IFC is not just for architects. For training, it gives the system room-level and object-level semantics so that hazards are grounded in building reality, not randomness."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: Basic vs Advanced -->
+  <div class="slide" id="slide-10">
+    <div class="slide-num">10 / 15</div>
+    <div class="slide-label">Learning Routes</div>
+    <h2 class="slide-title">Basic Route vs Advanced Route</h2>
+    <div class="two-col">
+      <div class="col-box basic">
+        <div class="col-box-title">Basic Route</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--muted)">1</div>
+            <div class="step-content">User selects and dresses correct PPE for the site context (helmet, vest, boots, gloves).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--muted)">2</div>
+            <div class="step-content">System checks PPE selection against a stored PPE rule (mandatory vs optional per zone).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--muted)">3</div>
+            <div class="step-content">Score = PPE readiness score. Feedback on what was missed or incorrectly selected.</div>
+          </div>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--muted);">Suitable for: first-day induction, site visitor training, entry-level assessment.</p>
+      </div>
+      <div class="col-box advanced">
+        <div class="col-box-title">Advanced Route</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2)">1</div>
+            <div class="step-content"><strong>Identify:</strong> Click hazards in the IFC-rendered scene.</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2)">2</div>
+            <div class="step-content"><strong>Assess Risk:</strong> Select severity + likelihood (risk matrix).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2)">3</div>
+            <div class="step-content"><strong>First Control:</strong> Choose the hierarchy-of-controls action (elimination → substitution → engineering → admin → PPE).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2)">4</div>
+            <div class="step-content"><strong>Mitigation Sequence:</strong> Step-by-step corrective actions, each rule-checked.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"The two routes let the system serve both induction-level learners and experienced workers doing competency re-validation. Both routes use the same IFC scene and rule engine."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: Hazard–Rule–Action Table -->
+  <div class="slide" id="slide-11">
+    <div class="slide-num">11 / 15</div>
+    <div class="slide-label">Core Data: Rule Table</div>
+    <h2 class="slide-title">Hazard – Rule – Correct Action Mapping</h2>
+    <table class="deck-table">
+      <thead>
+        <tr>
+          <th>Hazard</th>
+          <th>OSHA / Rule Reference</th>
+          <th>Correct Control Action</th>
+          <th>Severity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Exposed electrical wire</strong></td>
+          <td>OSHA 1926.416(a)(1)</td>
+          <td>De-energise → insulate → barricade area → permit</td>
+          <td><span class="badge badge-red">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Wet / slippery floor</strong></td>
+          <td>OSHA 1926.25</td>
+          <td>Place wet floor sign → dry surface → non-slip mat</td>
+          <td><span class="badge badge-yellow">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>Unsafe ladder placement</strong></td>
+          <td>OSHA 1926.1053(b)(1)</td>
+          <td>Re-secure at 4:1 ratio → extend 3 ft above landing</td>
+          <td><span class="badge badge-red">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Missing PPE</strong></td>
+          <td>OSHA 1926.95</td>
+          <td>Stop work → issue correct PPE → re-assess</td>
+          <td><span class="badge badge-yellow">Medium</span></td>
+        </tr>
+        <tr>
+          <td><strong>Scaffold integrity issue</strong></td>
+          <td>OSHA 1926.451(d)(3)</td>
+          <td>Tag out scaffold → competent-person inspection → repair</td>
+          <td><span class="badge badge-red">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Blocked emergency exit</strong></td>
+          <td>OSHA 1910.37(a)(3)</td>
+          <td>Clear obstruction immediately → re-route if needed</td>
+          <td><span class="badge badge-red">High</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"This table is the core of the rule engine. When a learner picks an action, the system checks it against the stored rule. If they pick 'place wet floor sign' for an exposed wire, the rule engine rejects it even if AI did not comment."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: AI Role -->
+  <div class="slide" id="slide-12">
+    <div class="slide-num">12 / 15</div>
+    <div class="slide-label">AI Design Principle</div>
+    <h2 class="slide-title">What AI Does — and What It Does Not Do</h2>
+    <div class="two-col">
+      <div class="col-box basic" style="border-color:var(--accent);">
+        <div class="col-box-title" style="color:var(--green)">AI CAN Do (Advisory)</div>
+        <ul class="deck-list">
+          <li>Explain why a hazard is dangerous in context</li>
+          <li>Give a hint if the learner is stuck</li>
+          <li>Summarise the relevant rule in plain language</li>
+          <li>Answer follow-up questions about the hazard</li>
+          <li>Narrate feedback after rule-check result</li>
+          <li>Voice-based walkthrough of the scene</li>
+        </ul>
+      </div>
+      <div class="col-box advanced" style="border-color:var(--red);">
+        <div class="col-box-title" style="color:var(--red)">AI CANNOT Do (Safety-Critical)</div>
+        <ul class="deck-list">
+          <li>Override a FAIL decision from the rule engine</li>
+          <li>Accept an incorrect action as correct</li>
+          <li>Determine final pass/fail for certification</li>
+          <li>Change the severity rating of a hazard</li>
+          <li>Modify stored rule definitions at runtime</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:16px;">This separation ensures <span class="highlight">learning effectiveness</span> (AI adapts explanation to the learner) without compromising <span class="highlight2">safety correctness</span> (rules are non-negotiable).</p>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, the key design decision is that AI is pedagogical, not authoritative. In safety training, an LLM that confidently gives a wrong control action is dangerous. So the rule layer always has the final word."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: Validation Plan -->
+  <div class="slide" id="slide-13">
+    <div class="slide-num">13 / 15</div>
+    <div class="slide-label">Validation Plan</div>
+    <h2 class="slide-title">Two Separate Validation Tracks</h2>
+    <div class="val-grid">
+      <div class="val-block tech">
+        <div class="val-block-title">Track 1 — Technical Validation</div>
+        <ul>
+          <li>Does the IFC file load correctly into the browser scene?</li>
+          <li>Do hazards register in the correct spatial zones?</li>
+          <li>Does the rule engine correctly accept/reject each action in the hazard–rule–action table?</li>
+          <li>Does the analytics module produce accurate scores and reports?</li>
+          <li>Is performance acceptable (&lt;3s load, &lt;1s rule-check response)?</li>
+        </ul>
+        <p style="margin-top:10px;font-size:12px;color:var(--accent);font-weight:600;">Method: Automated test cases + manual spot-check of each hazard type.</p>
+      </div>
+      <div class="val-block learn">
+        <div class="val-block-title">Track 2 — Learning Effectiveness</div>
+        <ul>
+          <li>Do learners improve hazard recognition accuracy after using the system?</li>
+          <li>Do learners select more correct control actions post-training?</li>
+          <li>Do learners find the system usable and engaging?</li>
+          <li>Is AI guidance perceived as helpful without being misleading?</li>
+        </ul>
+        <p style="margin-top:10px;font-size:12px;color:var(--accent2);font-weight:600;">Method: Pre-test → training session → post-test + SUS usability survey.</p>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, I separated technical and learning validation intentionally. A system can be technically correct but pedagogically ineffective. I need both tracks to make a valid research claim."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: Expert & Pilot Study -->
+  <div class="slide" id="slide-14">
+    <div class="slide-num">14 / 15</div>
+    <div class="slide-label">Validation Study Design</div>
+    <h2 class="slide-title">Expert Review + Pilot User Study</h2>
+    <div class="two-col">
+      <div class="col-box basic" style="border-color:var(--accent);">
+        <div class="col-box-title" style="color:var(--accent)">Phase 1: Expert Review (2–3 Experts)</div>
+        <div class="steps" style="margin-top:8px;">
+          <div class="step">
+            <div class="step-num" style="font-size:11px;">1</div>
+            <div class="step-content">Share hazard–rule–action table with 2–3 construction safety experts (engineer / OSHA trainer / site manager).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="font-size:11px;">2</div>
+            <div class="step-content">Experts review: Is each rule correct? Is the severity appropriate? Is the action sequence realistic?</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="font-size:11px;">3</div>
+            <div class="step-content">Revise rule table based on expert feedback before pilot.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-box advanced" style="border-color:var(--accent2);">
+        <div class="col-box-title" style="color:var(--accent2)">Phase 2: Pilot Study (10–15 Students)</div>
+        <div class="steps" style="margin-top:8px;">
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2);font-size:11px;">1</div>
+            <div class="step-content"><strong>Pre-test:</strong> Hazard recognition quiz (paper or digital), 10 questions.</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2);font-size:11px;">2</div>
+            <div class="step-content"><strong>Training session:</strong> 20–30 min using the IFC-based system (advanced route).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2);font-size:11px;">3</div>
+            <div class="step-content"><strong>Post-test:</strong> Same quiz, compare pre/post scores (paired t-test).</div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="background:var(--accent2);font-size:11px;">4</div>
+            <div class="step-content"><strong>Survey:</strong> SUS (usability) + 3-question AI helpfulness rating.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script</div>
+      <div class="script-text">"Sir, expert review validates the rule content before users ever see it. The pilot validates whether the system actually improves learning. Both are needed before I can claim the framework works."</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: Contribution & Next Steps -->
+  <div class="slide" id="slide-15">
+    <div class="slide-num">15 / 15</div>
+    <div class="slide-label">Summary</div>
+    <h2 class="slide-title">Contributions & Next Steps</h2>
+    <div class="contrib-grid">
+      <div class="contrib-item">
+        <div class="contrib-item-title">Contribution 1</div>
+        <p>IFC-grounded 3D web training environment — hazards placed using real building semantics, not arbitrary positions.</p>
+      </div>
+      <div class="contrib-item">
+        <div class="contrib-item-title">Contribution 2</div>
+        <p>Rule-governed mitigation engine — OSHA-aligned rule table that validates each corrective action step-by-step.</p>
+      </div>
+      <div class="contrib-item">
+        <div class="contrib-item-title">Contribution 3</div>
+        <p>Advisory AI integration — LLM provides explanation and hints without overriding safety-critical rule decisions.</p>
+      </div>
+      <div class="contrib-item">
+        <div class="contrib-item-title">Contribution 4</div>
+        <p>Integrated learning analytics — per-session score, hazard-level detail, and structured improvement report.</p>
+      </div>
+      <div class="contrib-item next">
+        <div class="contrib-item-title">Next Step 1</div>
+        <p>Finalise hazard–rule–action table and submit for expert review (2–3 domain experts).</p>
+      </div>
+      <div class="contrib-item next">
+        <div class="contrib-item-title">Next Step 2</div>
+        <p>Run technical validation: confirm rule engine, IFC load, analytics output are all correct.</p>
+      </div>
+      <div class="contrib-item next">
+        <div class="contrib-item-title">Next Step 3</div>
+        <p>Conduct pilot user study with 10–15 engineering students; analyse pre/post scores and usability survey.</p>
+      </div>
+      <div class="contrib-item next">
+        <div class="contrib-item-title">Next Step 4</div>
+        <p>Write up findings and propose final dissertation chapter structure based on pilot results.</p>
+      </div>
+    </div>
+    <div class="script-box">
+      <div class="script-label">Script — Full Professor Summary</div>
+      <div class="script-text">"Sir, my topic came from combining IFC/BIM safety reasoning, non-immersive web training, and AI-supported guidance. My main gap is that existing systems often show hazards or AI explanations, but they do not connect IFC context, hazard recognition, rule-governed corrective action, scoring, and analytics in one workflow. My next improvement is to add a hazard–rule–action table, separate technical validation from learning effectiveness, and add expert validation plus a small pilot user study. Thank you."</div>
+    </div>
+  </div>
+
+</div><!-- /slides-wrapper -->
+
+<div class="dots" id="dots-bar"></div>
+<div class="bottom-nav">
+  <button onclick="changeSlide(-1)">&#8592; Previous</button>
+  <button onclick="changeSlide(1)">Next &#8594;</button>
+</div>
+
+<script>
+  const TOTAL = 15;
+  let current = 1;
+
+  const dotsBar = document.getElementById('dots-bar');
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsBar.appendChild(d);
+  }
+
+  function goTo(n) {
+    document.getElementById('slide-' + current).classList.remove('active');
+    dotsBar.children[current - 1].classList.remove('active');
+    current = Math.max(1, Math.min(TOTAL, n));
+    document.getElementById('slide-' + current).classList.add('active');
+    dotsBar.children[current - 1].classList.add('active');
+    document.getElementById('slide-counter').textContent = current + ' / ' + TOTAL;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>

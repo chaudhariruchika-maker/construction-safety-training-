@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSHA Lite Hazard Viewer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+        background: #101418;
+        color: #eef2f7;
+      }
+      #ui {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+        width: min(360px, calc(100vw - 24px));
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(16, 20, 24, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      p {
+        margin: 0;
+        line-height: 1.45;
+        color: #b8c2cf;
+        font-size: 13px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      input[type="text"] {
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #171d24;
+        color: #eef2f7;
+      }
+      input[type="range"] {
+        width: 100%;
+      }
+      button,
+      a.btn {
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #243041;
+        color: #eef2f7;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      button:hover,
+      a.btn:hover {
+        background: #314157;
+      }
+      .tiny {
+        font-size: 12px;
+        color: #8fa0b4;
+      }
+      label.inline {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-size: 12px;
+        color: #d9e2ee;
+      }
+      #status {
+        margin-top: 10px;
+        color: #7ec8ff;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      #canvas-host {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <h1>OSHA Lite Hazard Viewer</h1>
+      <p>Lightweight link with just the building model, fitted room zone, and OSHA-style hazards.</p>
+      <input id="modelUrl" type="text" spellcheck="false" placeholder="./model-light.glb" />
+      <div class="row">
+        <button id="loadUrlBtn" type="button">Load model</button>
+        <label class="inline">
+          <input id="filePick" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" />
+        </label>
+      </div>
+      <div class="row">
+        <button id="reloadHazardsBtn" type="button">Reload hazards</button>
+        <button id="toggleHazardVisibilityBtn" type="button">Hide/show hazards</button>
+      </div>
+      <div class="row">
+        <button id="recomputeZoneBtn" type="button">Re-fit room</button>
+        <button id="placeHazardsBtn" type="button">Place hazards</button>
+      </div>
+      <div class="row">
+        <label class="inline">
+          <input id="showBoundary" type="checkbox" checked />
+          Show boundary
+        </label>
+        <label class="inline">
+          <input id="autoHazards" type="checkbox" checked />
+          Auto hazards
+        </label>
+      </div>
+      <div class="row">
+        <span class="tiny">Room fit:</span>
+        <input id="roomFrac" type="range" min="0.05" max="0.32" step="0.005" value="0.11" />
+        <span id="roomFracLabel" class="tiny">0.110</span>
+      </div>
+      <div class="row">
+        <a class="btn" href="./construction.html">Full game</a>
+      </div>
+      <div id="status">Loading lightweight OSHA viewer...</div>
+    </div>
+    <div id="canvas-host"></div>
+    <script type="module" src="/src/construction-site.js"></script>
+  </body>
+</html>

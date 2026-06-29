@@ -1,0 +1,15 @@
+{
+  "__schema": "gmodel-viewer-defaults-v1",
+  "__comment": "Exported from construction viewer — copy over public/config/viewer-defaults.json",
+  "defaultDetectedRoomId": "gmodel-locked-main-hall-v1",
+  "defaultRoomTagId": "level1-main-hall",
+  "helpShort": "Boundary = wireframe room box. Viewpoint tag = Jump / saved XYZ. Use Lock Main Hall Boundary to copy a detected room into the blue box.",
+  "defaultRoomTagCoords": {
+    "level1-main-hall": {
+      "x": -11.066,
+      "y": 0.786,
+      "z": -8.563,
+      "isSet": true
+    }
+  }
+}

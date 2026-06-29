@@ -1,0 +1,13 @@
+# Render Static Site — connect repo at https://dashboard.render.com
+# Share: https://YOUR-SERVICE.onrender.com/construction.html
+services:
+  - type: web
+    name: gmodel-training
+    runtime: static
+    buildCommand: npm install && npm run build:netlify
+    staticPublishPath: ./dist
+    routes:
+      - type: redirect
+        source: /
+        destination: /construction.html
+        status: 302

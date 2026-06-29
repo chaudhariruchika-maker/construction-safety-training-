@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Construction / room viewer (full)</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="startGameOverlay" class="start-game-overlay" aria-hidden="false">
+      <div class="start-game-panel" role="dialog" aria-modal="true" aria-labelledby="startGameTitle">
+        <p class="start-game-kicker">Construction Worker PPE Game</p>
+        <h1 id="startGameTitle" class="start-game-title">Site Safety Start</h1>
+        <p class="start-game-copy">
+          Start with worker PPE kit checks, or move into the full site hazard workflow.
+        </p>
+        <div class="start-game-options">
+          <button id="startBasicModeBtn" class="start-game-option" type="button">
+            <span class="start-game-option__title">Basic: PPE Kit Check</span>
+            <span class="start-game-option__text">Match helmets, boots, gloves, glasses, and trade gear before workers enter site.</span>
+          </button>
+          <button id="startAdvancedModeBtn" class="start-game-option" type="button">
+            <span class="start-game-option__title">Advanced: Hazard Site</span>
+            <span class="start-game-option__text">Building model, room selection, hazards, repair flow, and full site tools.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="hud">
+      <div id="hudFixed">
+        <div id="status">Status: Initializing...</div>
+        <div id="selectionSummary" class="hint">
+          Selection — Boundary: (load model) | Viewpoint tag: —
+        </div>
+        <div id="roomTagBadge">Detected type: Exterior of building</div>
+        <div id="trainingWorkflowPanel" class="training-workflow-panel advanced-only" aria-live="polite">
+          <div class="training-workflow-panel__head">
+            <span class="training-workflow-panel__title">Site safety training</span>
+            <span id="trainingWorkflowStep" class="training-workflow-panel__step">Enter the site to begin</span>
+          </div>
+          <p id="trainingWorkflowMeta" class="training-workflow-panel__meta">Mode: Identify</p>
+          <p id="trainingWorkflowGuide" class="training-workflow-panel__guide">
+            Confirm PPE, identify hazards, then use the hazard guidance to practice mitigation steps.
+          </p>
+        </div>
+        <div id="hazardTrainingSummary" class="hazard-training-summary advanced-only" aria-live="polite">
+          Room score: 0 · Game total: 0 · Identified 0 / Resolved 0 / Total 0
+        </div>
+        <div id="orbitInfo">Mode: Follow | Player XYZ: (0.00, 0.00, 0.00) | Camera A/E: 0.0deg / 0.0deg</div>
+        <div class="basic-hud-actions">
+          <button id="basicPpeGuideBtn" type="button">PPE board</button>
+          <button id="basicBackToMenuBtn" type="button">Back to menu</button>
+        </div>
+        <div class="hint advanced-only">
+          Yellow numbered markers match Hazard 1, 2, … Top-right: <strong>Orbit Review</strong>, <strong>Edit</strong> (boundary, XYZ, hazards, debug), <strong>Hazard list</strong> (right panel).
+        </div>
+        <div id="roomBoundaryRow" class="controlsRow advanced-only">
+          <label for="roomSelect">Room boundary</label>
+          <select id="roomSelect">
+            <option value="">Exterior of building</option>
+          </select>
+        </div>
+        <div id="viewpointRow" class="controlsRow advanced-only">
+          <label for="roomTagSelect">Viewpoint tag</label>
+          <select id="roomTagSelect">
+            <option value="exterior">Exterior of building</option>
+            <option value="level1-main-hall">Level 1 - main hall</option>
+            <option value="level1-kitchen">Level 1 kitchen</option>
+            <option value="level1-kitchen-locked">Level 1 - Kitchen locked boundary</option>
+            <option value="level1-bedroom">Level 1 bedroom</option>
+            <option value="level1-bedroom1-locked">Level 1 - Bedroom1 locked boundary</option>
+            <option value="level1-toilet-locked">Level 1 - Toilet locked boundary</option>
+            <option value="level1-toilet">Level 1 toilet</option>
+            <option value="exterior-ladder-drilling">Unsafe ladder drilling</option>
+          </select>
+          <button id="jumpRoomTagBtn" type="button">Jump viewpoint</button>
+          <button id="saveBackupBtn" type="button">Save Backup</button>
+          <button id="loadBackupBtn" type="button">Load Backup</button>
+          <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </div>
+    <div class="hud-floating-stack" id="hudFloatingStack">
+      <div class="hud-floating-actions" id="hudFloatingActions" aria-label="View controls">
+        <div class="hud-floating-actions__tabs" role="tablist" aria-label="Camera and edit">
+          <button id="lockBtn" class="hud-floating-btn" type="button" role="tab">Orbit Review</button>
+          <button
+            id="realisticRenderBtn"
+            class="hud-floating-btn"
+            type="button"
+            aria-pressed="false"
+            title="Toggle selective shadows, depth fog, and higher detail (slower)"
+          >
+            Realistic view
+          </button>
+          <button
+            id="hudEditToggleBtn"
+            class="hud-floating-btn advanced-only"
+            type="button"
+            role="tab"
+            aria-expanded="false"
+            aria-controls="hudEditPanel"
+          >
+            Edit
+          </button>
+        </div>
+        <div class="hud-floating-actions__line advanced-only">
+          <button id="detectHazardsBtn" class="hud-floating-btn" type="button" disabled>Detect Hazards</button>
+          <button id="voiceTrainerToggleBtn" class="hud-floating-btn" type="button" aria-expanded="false" aria-controls="voiceTrainerPanel">
+            Voice trainer
+          </button>
+          <button
+            id="voiceAssistantHudBtn"
+            class="hud-floating-btn hud-floating-btn--assistant"
+            type="button"
+            aria-pressed="false"
+            title="Turn construction AI assistant on or off"
+          >
+            AI Assistant: Off
+          </button>
+          <button id="hazardPanelToggleBtn" class="hud-floating-btn" type="button" disabled>Hazard list</button>
+        </div>
+        <div class="hazard-training-mode hazard-training-mode--floating advanced-only" aria-label="OSHA-informed hazard training mode">
+          <div class="hazard-training-mode__buttons">
+            <button id="identifyHazardModeBtn" class="hazard-training-mode__btn active" type="button">Identify Hazard</button>
+            <button id="controlHazardModeBtn" class="hazard-training-mode__btn" type="button">Control Hazard</button>
+            <button id="resetHazardTrainingBtn" class="hazard-training-mode__btn hazard-training-mode__btn--danger" type="button">Reset Training</button>
+            <button id="trainingFastSummaryBtn" class="hazard-training-mode__btn hazard-training-mode__btn--summary" type="button">Safety summary</button>
+          </div>
+        </div>
+      </div>
+      <div id="voiceTrainerPanel" class="voice-trainer-panel voice-trainer-panel--dropdown advanced-only" aria-live="polite" hidden>
+        <div class="voice-trainer-panel__head">
+          <span class="voice-trainer-panel__title">Voice trainer</span>
+          <span id="voiceTrainerStatus" class="voice-trainer-panel__status">Voice trainer ready.</span>
+        </div>
+        <div class="voice-trainer-panel__modes" aria-label="Voice trainer mode">
+          <button id="voiceTrainerActionModeBtn" type="button" class="voice-trainer-panel__mode-btn active">Screen helper</button>
+          <button id="voiceTrainerAiModeBtn" type="button" class="voice-trainer-panel__mode-btn">Construction AI</button>
+        </div>
+        <p id="voiceTrainerInstructorMeta" class="voice-trainer-panel__meta">Instructor: iSafeST · Construction safety &amp; methods</p>
+        <p id="voiceTrainerTranscript" class="voice-trainer-panel__transcript">
+          Say: what next, remaining hazards, switch mode, or repeat.
+        </p>
+        <p id="voiceTrainerResponse" class="voice-trainer-panel__response">
+          Turn on AI Assistant above, or ask about plaster mix, concrete ratio, PPE, scaffolding, curing, or any site method.
+        </p>
+        <div class="voice-trainer-panel__composer">
+          <input id="voiceTrainerTextInput" type="text" placeholder="Type a question or command in English" />
+          <button id="voiceTrainerSendBtn" type="button">Send</button>
+        </div>
+        <div class="voice-trainer-panel__actions">
+          <button id="voiceTrainerMicBtn" type="button">Start voice trainer</button>
+          <button id="voiceTrainerTipBtn" type="button">Play next-step tip</button>
+        </div>
+      </div>
+      <div
+        id="hudEditPanel"
+        class="hud-edit-panel advanced-only"
+        hidden
+        role="region"
+        aria-label="Edit boundary, position, hazards, and debug"
+      >
+        <div class="controlsRow controlsRow--coords hud-edit-panel__coords">
+          <label for="coordX">XYZ</label>
+          <input id="coordX" type="number" step="0.1" placeholder="X" />
+          <input id="coordY" type="number" step="0.1" placeholder="Y" />
+          <input id="coordZ" type="number" step="0.1" placeholder="Z" />
+          <button id="capturePlayerCoordsBtn" type="button">Use Standing Position</button>
+          <button id="jumpCoordsBtn" type="button">Jump XYZ</button>
+        </div>
+        <div class="controlsRow">
+          <label for="boundaryModeSelect">Boundary mode</label>
+          <select id="boundaryModeSelect">
+            <option value="hybrid">Hybrid (recommended)</option>
+            <option value="ifc">IFC spaces first</option>
+            <option value="obstacle">Obstacle rays only</option>
+          </select>
+          <button id="detectBoundaryBtn" type="button">Detect Boundary @ Player</button>
+        </div>
+        <div class="controlsRow controlsRow--boundary-toolbar" aria-label="Boundary locks and site defaults">
+          <button id="lockMainHallBoundaryBtn" type="button">Lock Main Hall Boundary</button>
+          <button id="lockLivingRoomToBlueBtn" type="button">Lock Level 1 Living Room → Blue</button>
+          <button id="clearMainHallBoundaryBtn" type="button">Clear Main Hall Lock</button>
+          <button id="downloadViewerDefaultsBtn" type="button">Save defaults (browser + download)</button>
+          <button id="clearViewerDefaultsOverrideBtn" type="button">Clear saved defaults</button>
+          <button id="saveAllSiteDefaultsBtn" type="button">Save ALL Site Defaults (one-click)</button>
+          <button id="lockToiletBoundaryBtn" type="button">Lock Level 1 Bedroom1 Boundary</button>
+          <button id="clearToiletBoundaryBtn" type="button">Clear Bedroom1 Boundary Lock</button>
+          <button id="lockToiletRoomBoundaryBtn" type="button">Lock Level 1 Toilet Boundary</button>
+          <button id="clearToiletRoomBoundaryBtn" type="button">Clear Toilet Boundary Lock</button>
+          <button id="lockKitchenBoundaryBtn" type="button">Lock Level 1 Kitchen Boundary</button>
+          <button id="clearKitchenBoundaryBtn" type="button">Clear Kitchen Boundary Lock</button>
+        </div>
+        <p class="hud-boundary-toolbar-hint hud-edit-panel__hint">Locked boxes: yellow = Bedroom1 · purple = Toilet · blue = Main hall · green = Kitchen. Thin main hall: clear lock if JSON changed.</p>
+        <div class="hud-tools-stack" aria-label="Point pick, hazards, and debug">
+          <div class="controlsRow controlsRow--tools-line">
+            <button id="pointPickModeBtn" type="button">Point Pick: OFF</button>
+            <button id="buildZoneFromPointsBtn" type="button">Build Zone From Points</button>
+            <button id="clearPickedPointsBtn" type="button">Clear Points</button>
+            <button id="debugModeBtn" type="button" class="active">Debug: ON</button>
+            <button id="collisionDebugBtn" type="button">Collision Debug: OFF</button>
+            <button id="freeMoveBtn" type="button">Free Move: OFF</button>
+          </div>
+          <div class="controlsRow controlsRow--tools-line" aria-label="Hazard tools">
+            <button id="hazardModeBtn" type="button">Hazard Mode: OFF</button>
+            <button id="clearHazardsBtn" type="button">Clear Hazards</button>
+            <button id="generateHazardsBtn" type="button">Generate Hazards</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas id="app" tabindex="0"></canvas>
+
+    <div id="gameScoreHudColumn" class="game-score-hud-column advanced-only" hidden>
+      <div id="gameTotalScoreHud" class="game-total-score-hud" aria-live="polite">
+        <span class="game-total-score-hud__label">Game total score</span>
+        <strong id="gameTotalScoreValue" class="game-total-score-hud__value">0</strong>
+        <div class="game-total-score-hud__room-block">
+          <span id="gameRoomScoreLabel" class="game-total-score-hud__room-heading">Exterior of building</span>
+          <p class="game-total-score-hud__room">
+            <span class="game-total-score-hud__room-label">Room score</span>
+            <strong id="gameRoomScoreValue" class="game-total-score-hud__room-value">0</strong>
+          </p>
+        </div>
+      </div>
+      <a
+        id="postTrainingGoogleFormBtn"
+        class="post-training-form-btn"
+        href="https://docs.google.com/forms/d/1EijZ8b7L_bgk-9AOOESiEKOKO1sUq5Wp9yaVwNOQTOU/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Student questionnaire</a>
+    </div>
+
+    <aside id="voiceAssistantHudBar" class="voice-assistant-hud-bar advanced-only" hidden aria-live="polite" aria-label="Construction AI assistant">
+      <div class="voice-assistant-hud-bar__head">
+        <span class="voice-assistant-hud-bar__badge">Construction AI</span>
+        <span id="voiceAssistantHudStatus" class="voice-assistant-hud-bar__status">AI Assistant off</span>
+      </div>
+      <p id="voiceAssistantHudAnswer" class="voice-assistant-hud-bar__answer"></p>
+    </aside>
+
+    <div id="workerMovementHint" class="worker-movement-hint" role="status" aria-live="polite" hidden>
+      <p class="worker-movement-hint__label">New worker site guide</p>
+      <p id="workerMovementHintControls" class="worker-movement-hint__controls">
+        WASD — move your construction worker · drag mouse to look around
+      </p>
+      <p id="workerMovementHintNext" class="worker-movement-hint__next">
+        <span class="worker-movement-hint__next-kicker">Next step:</span>
+        <span id="workerMovementHintNextText">Walk the work area — open hazards one by one from the list, or walk close to auto-highlight.</span>
+      </p>
+    </div>
+
+    <aside id="roomHazardPanel" class="room-hazard-panel advanced-only" hidden aria-label="Hazards in current room">
+      <div class="room-hazard-panel__head">
+        <div id="roomHazardPanelTitle" class="room-hazard-panel__title">Room</div>
+        <div id="roomHazardPanelScore" class="room-hazard-panel__score">Score: 0</div>
+        <div id="roomHazardPanelCount" class="room-hazard-panel__count">0 / 0 cleared</div>
+      </div>
+      <p id="roomHazardPanelAuto" class="room-hazard-panel__auto" aria-live="polite">Auto-detected: —</p>
+      <p class="room-hazard-panel__hint">WASD walks · mouse looks · walk near hazards to detect · solve detected ones in any order</p>
+      <ul id="roomHazardList" class="room-hazard-list"></ul>
+    </aside>
+
+    <div id="basicPpeGuideOverlay" class="basic-ppe-guide-overlay" hidden aria-hidden="true"></div>
+
+    <div id="hazardBriefingOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel" role="dialog" aria-modal="true" aria-labelledby="hazardBriefingTitle">
+        <div class="hazard-briefing-titlebar">
+          <h2 id="hazardBriefingTitle" class="hazard-briefing-title">Hazard</h2>
+          <span id="hazardBriefingSeverity" class="hazard-briefing-severity">Severity</span>
+        </div>
+        <p id="hazardBriefingPhaseLabel" class="hazard-briefing-phase">Phase</p>
+        <p id="hazardBriefingMovementTip" class="hazard-briefing-movement-tip" aria-live="polite">
+          Move: WASD walks the site · drag mouse to look · walk near hazards to auto-detect them.
+        </p>
+        <p id="hazardBriefingScore" class="hazard-briefing-score">Hazard score: 0</p>
+        <div class="hazard-briefing-card">
+          <p id="hazardBriefingCategory" class="hazard-briefing-lead">Category: —</p>
+          <p id="hazardBriefingObservation" class="hazard-briefing-copy">Observe: —</p>
+          <p id="hazardBriefingRisk" class="hazard-briefing-copy">Risk: —</p>
+        </div>
+        <p id="hazardBriefingOshaReason" class="hazard-briefing-copy">OSHA-related safety reason: -</p>
+        <div class="hazard-briefing-progress">
+          <h3 class="hazard-briefing-progress__title">Selected steps</h3>
+          <ol id="hazardBriefingSelectedSteps" class="hazard-briefing-selected-steps"></ol>
+        </div>
+        <div id="hazardQuizSection" class="hazard-quiz-section">
+          <p id="hazardQuizPrompt" class="hazard-quiz-prompt"></p>
+          <div id="hazardQuizOptions" class="hazard-quiz-options"></div>
+          <p id="hazardQuizFeedback" class="hazard-quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div id="hazardBriefingHelpSection" class="hazard-briefing-help" hidden>
+          <h3 class="hazard-briefing-help__title">Help — what to do next</h3>
+          <p id="hazardBriefingHelpText" class="hazard-briefing-help__text"></p>
+          <p id="hazardBriefingHelpNext" class="hazard-briefing-help__next"></p>
+        </div>
+        <details id="hazardBriefingGroundTruthSection" class="hazard-briefing-ref" open hidden>
+          <summary>Ground truth answer</summary>
+          <div id="hazardBriefingGroundTruth" class="hazard-briefing-copy">Ground truth answer: —</div>
+        </details>
+        <details class="hazard-briefing-ref" open>
+          <summary>Correct control sequence</summary>
+          <ol id="hazardBriefingControlSteps" class="hazard-briefing-steps"></ol>
+        </details>
+        <p id="hazardBriefingWrongFeedback" class="hazard-briefing-copy">Wrong answer feedback: —</p>
+        <p id="hazardBriefingLearning" class="hazard-briefing-learning">—</p>
+        <a
+          id="hazardBriefingResourceLink"
+          class="hazard-briefing-btn hazard-briefing-btn--secondary hazard-briefing-resource"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official OSHA resource
+        </a>
+        <p id="hazardBriefingDisclaimer" class="hazard-briefing-disclaimer">
+          Educational OSHA-informed simulation only. This game is not OSHA-certified and is not an official OSHA product.
+        </p>
+        <div class="hazard-briefing-actions">
+          <button type="button" id="hazardBriefingStartBtn" class="hazard-briefing-btn hazard-briefing-btn--primary" hidden>
+            Start solving
+          </button>
+          <button type="button" id="hazardBriefingNextBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary" hidden>
+            Continue to control steps
+          </button>
+          <button type="button" id="hazardBriefingRetryBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary" hidden>
+            Retry
+          </button>
+          <button type="button" id="hazardBriefingHelpBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary">
+            Help
+          </button>
+          <button type="button" id="hazardBriefingSoundBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary">
+            Voice: On
+          </button>
+          <button type="button" id="hazardBriefingClearBtn" class="hazard-briefing-btn hazard-briefing-btn--primary">
+            Mark hazard cleared
+          </button>
+          <button type="button" id="hazardBriefingCloseBtn" class="hazard-briefing-btn hazard-briefing-btn--ghost">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="voicePpeGateOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel voice-ppe-gate" role="dialog" aria-modal="true" aria-labelledby="voicePpeGateTitle">
+        <h2 id="voicePpeGateTitle" class="hazard-briefing-title">iSafeST PPE gate</h2>
+        <p id="voicePpeGateProgress" class="hazard-briefing-disclaimer"></p>
+        <p id="voicePpeGateQuestion" class="hazard-briefing-learning"></p>
+        <div class="hazard-briefing-actions">
+          <button type="button" id="voicePpeGateYesBtn" class="hazard-briefing-btn hazard-briefing-btn--primary">Yes, PPE ready</button>
+          <button type="button" id="voicePpeGateNoBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary">Not yet</button>
+          <button type="button" id="voicePpeGateSkipBtn" class="hazard-briefing-btn hazard-briefing-btn--ghost">Skip gate</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="trainingVideoOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel training-video-panel" role="dialog" aria-modal="true" aria-labelledby="trainingVideoTitle">
+        <h2 id="trainingVideoTitle" class="hazard-briefing-title">Training video</h2>
+        <p id="trainingVideoSubtitle" class="hazard-briefing-disclaimer"></p>
+        <video id="trainingVideoPlayer" class="training-video-panel__player" controls playsinline></video>
+        <div class="hazard-briefing-actions">
+          <a id="trainingVideoResourceLink" class="hazard-briefing-btn hazard-briefing-btn--secondary" href="#" target="_blank" rel="noopener">Open OSHA reference</a>
+          <button type="button" id="trainingVideoCloseBtn" class="hazard-briefing-btn hazard-briefing-btn--primary">Close video</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="postSessionSurveyOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel post-session-survey" role="dialog" aria-modal="true" aria-labelledby="postSessionSurveyTitle">
+        <h2 id="postSessionSurveyTitle" class="hazard-briefing-title">Post-session training survey</h2>
+        <p id="postSessionSurveySummary" class="hazard-briefing-disclaimer"></p>
+        <form id="postSessionSurveyForm" class="post-session-survey__form"></form>
+        <div class="hazard-briefing-actions">
+          <a
+            id="postSessionGoogleFormBtn"
+            class="hazard-briefing-btn hazard-briefing-btn--primary"
+            href="https://docs.google.com/forms/d/1EijZ8b7L_bgk-9AOOESiEKOKO1sUq5Wp9yaVwNOQTOU/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open student questionnaire (Google Form)</a>
+          <button type="submit" form="postSessionSurveyForm" id="postSessionSurveySubmitBtn" class="hazard-briefing-btn hazard-briefing-btn--secondary">Submit quick survey</button>
+          <button type="button" id="postSessionSurveySkipBtn" class="hazard-briefing-btn hazard-briefing-btn--ghost">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="trainingFastSummaryOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel training-fast-summary" role="dialog" aria-modal="true" aria-labelledby="trainingFastSummaryTitle">
+        <h2 id="trainingFastSummaryTitle" class="hazard-briefing-title">Construction safety summary</h2>
+        <p id="trainingFastSummaryLead" class="training-fast-summary__lead">
+          What this training teaches about hazard recognition, risk, and safe controls on a construction site.
+        </p>
+        <p id="trainingFastSummaryStatus" class="training-fast-summary__status" aria-live="polite"></p>
+        <ul id="trainingFastSummaryList" class="training-fast-summary__list"></ul>
+        <div class="hazard-briefing-actions">
+          <button type="button" id="trainingFastSummarySpeakBtn" class="hazard-briefing-btn">Read aloud</button>
+          <button type="button" id="trainingFastSummaryCloseBtn" class="hazard-briefing-btn hazard-briefing-btn--primary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="roomTrainingReportOverlay" class="hazard-briefing-overlay" hidden aria-hidden="true">
+      <div class="hazard-briefing-panel room-training-report" role="dialog" aria-modal="true" aria-labelledby="roomTrainingReportTitle">
+        <h2 id="roomTrainingReportTitle" class="hazard-briefing-title">Room training report</h2>
+        <p id="roomTrainingReportSummary" class="hazard-briefing-disclaimer"></p>
+        <ul id="roomTrainingReportMetrics" class="room-training-report__list"></ul>
+        <h3 class="room-training-report__subtitle">Weakness tags and review topics</h3>
+        <ul id="roomTrainingReportWeakAreas" class="room-training-report__list"></ul>
+        <p id="roomTrainingReportRecommendation" class="hazard-briefing-learning"></p>
+        <div class="hazard-briefing-actions">
+          <button type="button" id="roomTrainingReportCloseBtn" class="hazard-briefing-btn hazard-briefing-btn--primary">Close report</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const webLinkRouteParams = new URLSearchParams(window.location.search);
+      window.__GMODEL_ROUTE_FLAGS = {
+        skipStartOverlay: false,
+        mainHallOnlyMode: false,
+        forceHazardModeOn: true,
+        deferPlayerBoot: true,
+        disableShadows: false,
+        disableRoomVlmAnalysis: true,
+        webLinkTrainingSite: webLinkRouteParams.get("trainingSite") === "web-link",
+      };
+      window.__GMODEL_PENDING_START_MODE = null;
+      document.addEventListener("click", (event) => {
+        const startBtn = event.target.closest("[data-game-mode]");
+        if (!startBtn) return;
+        const mode = startBtn.getAttribute("data-game-mode");
+        if (!mode) return;
+        if (typeof window.__GMODEL_START_GAME === "function") {
+          window.__GMODEL_START_GAME(mode);
+          return;
+        }
+        window.__GMODEL_PENDING_START_MODE = mode;
+      });
+    </script>
+    <script type="module" src="./app.js?v=cam-lower6in"></script>
+  </body>
+</html>

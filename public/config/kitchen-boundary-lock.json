@@ -1,0 +1,17 @@
+{
+  "__schema": "gmodel-kitchen-boundary-lock-v1",
+  "savedAt": "2026-05-10T08:55:49.070Z",
+  "zoneId": "gmodel-locked-kitchen-v1",
+  "copiedFromZoneId": "obstacle-zone-1778403346895",
+  "matchRoomNameIncludes": "Detected Room",
+  "min": {
+    "x": -7.397178833007812,
+    "y": 0.07539999969303653,
+    "z": -3.092780275344848
+  },
+  "max": {
+    "x": -0.39823259592056276,
+    "y": 2.921800088882447,
+    "z": -0.8562209773063657
+  }
+}

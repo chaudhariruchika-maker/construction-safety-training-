@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G-Model - Construction Safety Training Demo</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --panel: rgba(244, 247, 250, 0.82);
+        --line: rgba(15, 23, 42, 0.14);
+        --accent: #ea580c;
+        --accent-deep: #9a3412;
+        --success: #15803d;
+        --error: #b91c1c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 32%),
+          linear-gradient(180deg, #c4d8e3 0%, #dce7ed 58%, #cdbca8 100%);
+        color: var(--ink);
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      #canvas-host,
+      canvas {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+
+      .hud-strip {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        z-index: 20;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 18px;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+      }
+
+      .hud-chip {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 14px;
+      }
+
+      .hud-chip strong {
+        font-size: 15px;
+      }
+
+      .hud-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .ghost-btn,
+      .action-btn {
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .ghost-btn {
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--ink);
+      }
+
+      .action-btn {
+        background: linear-gradient(135deg, #f97316, #fb923c);
+        color: white;
+        border: none;
+      }
+
+      .status-line {
+        position: fixed;
+        left: 18px;
+        bottom: 18px;
+        z-index: 18;
+        padding: 10px 14px;
+        border-radius: 14px;
+        max-width: min(480px, calc(100vw - 36px));
+        background: rgba(248, 250, 252, 0.78);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+        font-size: 13px;
+      }
+
+      .instruction-board,
+      .question-panel,
+      .final-report {
+        position: fixed;
+        z-index: 30;
+        background: rgba(247, 249, 251, 0.8);
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.16);
+      }
+
+      .instruction-board {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(640px, calc(100vw - 32px));
+        padding: 28px;
+        border-radius: 28px;
+      }
+
+      .instruction-board__eyebrow {
+        margin: 0 0 10px;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+      }
+
+      .instruction-board h1 {
+        margin: 0 0 14px;
+        font-size: clamp(28px, 4.4vw, 42px);
+      }
+
+      .instruction-board p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      .instruction-board__footer {
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .instruction-board__controls {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .question-panel,
+      .final-report {
+        top: 82px;
+        right: 20px;
+        width: min(420px, calc(100vw - 40px));
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .question-panel h2,
+      .final-report h2 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+
+      .question-panel__lead,
+      .final-report__lead {
+        margin: 0 0 16px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .question-options {
+        display: grid;
+        gap: 10px;
+      }
+
+      .question-option {
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .question-option:hover:not(:disabled) {
+        border-color: rgba(234, 88, 12, 0.35);
+        box-shadow: 0 8px 22px rgba(234, 88, 12, 0.12);
+      }
+
+      .question-option:disabled {
+        cursor: default;
+        opacity: 0.82;
+      }
+
+      .question-feedback {
+        min-height: 24px;
+        margin-top: 14px;
+        font-weight: 700;
+      }
+
+      .question-feedback[data-state="success"] {
+        color: var(--success);
+      }
+
+      .question-feedback[data-state="error"] {
+        color: var(--error);
+      }
+
+      .question-correct {
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .question-actions,
+      .final-report__actions {
+        margin-top: 18px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .feedback-toast {
+        position: fixed;
+        top: 88px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 28;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+      }
+
+      .feedback-toast[data-state="success"] {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+      }
+
+      .feedback-toast[data-state="error"] {
+        background: linear-gradient(135deg, #b91c1c, #ef4444);
+      }
+
+      .final-report ul {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .final-report li {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      }
+
+      .final-report__suggestion {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.74);
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .crosshair {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 16;
+        width: 22px;
+        height: 22px;
+        margin-left: -11px;
+        margin-top: -11px;
+        pointer-events: none;
+      }
+
+      .crosshair::before,
+      .crosshair::after {
+        content: "";
+        position: absolute;
+        background: rgba(15, 23, 42, 0.6);
+        border-radius: 999px;
+      }
+
+      .crosshair::before {
+        left: 10px;
+        top: 0;
+        width: 2px;
+        height: 22px;
+      }
+
+      .crosshair::after {
+        left: 0;
+        top: 10px;
+        width: 22px;
+        height: 2px;
+      }
+
+      @media (max-width: 900px) {
+        .hud-strip {
+          right: 14px;
+          max-width: calc(100vw - 28px);
+          flex-wrap: wrap;
+        }
+
+        .question-panel,
+        .final-report {
+          top: auto;
+          bottom: 18px;
+          left: 18px;
+          right: 18px;
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hud-strip">
+      <div class="hud-chip">Hazards found: <strong id="hudHazardsFound">0/4</strong></div>
+      <div class="hud-chip">Score: <strong id="hudScore">0</strong></div>
+      <div class="hud-actions">
+        <button id="hintBtn" class="ghost-btn" type="button">Hint</button>
+        <a class="ghost-btn" href="./">Home</a>
+      </div>
+    </div>
+
+    <div id="trainingStatusLine" class="status-line">Initializing training scene...</div>
+
+    <div id="instructionBoard" class="instruction-board">
+      <p class="instruction-board__eyebrow">Browser Safety Demo</p>
+      <h1>Construction and Road-Work-Zone Safety Training</h1>
+      <p>Observe the environment, identify risky situations, and choose corrective actions.</p>
+      <div class="instruction-board__footer">
+        <div class="instruction-board__controls">Controls: WASD to move, mouse to look, click hazards to answer.</div>
+        <button id="startTrainingBtn" class="action-btn" type="button">Start Training</button>
+      </div>
+    </div>
+
+    <div id="feedbackToast" class="feedback-toast" hidden>
+      <span id="feedbackToastText"></span>
+    </div>
+
+    <aside id="questionPanel" class="question-panel" hidden>
+      <h2>Hazard Check</h2>
+      <p id="questionPrompt" class="question-panel__lead">What should you do?</p>
+      <div id="questionOptions" class="question-options"></div>
+      <div id="questionFeedback" class="question-feedback"></div>
+      <div id="questionCorrect" class="question-correct" hidden></div>
+      <div class="question-actions">
+        <button id="questionContinueBtn" class="action-btn" type="button" hidden>Continue</button>
+      </div>
+    </aside>
+
+    <aside id="finalReport" class="final-report" hidden>
+      <h2>Training Report</h2>
+      <p class="final-report__lead">Your browser-based construction safety run is complete.</p>
+      <ul>
+        <li><span>Total hazards found</span><strong id="reportFound">0</strong></li>
+        <li><span>Correct answers</span><strong id="reportCorrect">0</strong></li>
+        <li><span>Wrong answers</span><strong id="reportWrong">0</strong></li>
+        <li><span>Final score</span><strong id="reportScore">0/40</strong></li>
+      </ul>
+      <div class="final-report__suggestion" id="reportSuggestion"></div>
+      <div class="final-report__actions">
+        <button id="restartTrainingBtn" class="action-btn" type="button">Restart Demo</button>
+      </div>
+    </aside>
+
+    <div id="crosshair" class="crosshair" hidden></div>
+    <div id="canvas-host"></div>
+    <script type="module" src="/src/construction-safety-training.js"></script>
+  </body>
+</html>

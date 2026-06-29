@@ -1,0 +1,626 @@
+{
+  "__schema": "gmodel-web-link-training-site/v1",
+  "title": "Web-Link Construction Site Training",
+  "description": "Manifest-driven exterior training content for the construction viewer. Use with construction.html?trainingSite=web-link.",
+  "enabled": true,
+  "commonPPE": [
+    "hard_hat",
+    "high_visibility_vest",
+    "safety_boots"
+  ],
+  "site": {
+    "label": "Exterior of building",
+    "modelUrl": "",
+    "referenceUrl": "",
+    "preferBuiltinExteriorScene": true,
+    "modelScale": 1,
+    "modelPosition": {
+      "space": "site",
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "camera": {
+      "basicView": {
+        "label": "Basic PPE training",
+        "position": {
+          "space": "site",
+          "x": 0.24,
+          "y": 0.1,
+          "z": 0.2
+        },
+        "lookAt": {
+          "space": "site",
+          "x": 0.28,
+          "y": 1.2,
+          "z": 0.34
+        }
+      },
+      "advancedView": {
+        "label": "Exterior hazard review",
+        "position": {
+          "space": "site",
+          "x": 0.5,
+          "y": 0.1,
+          "z": 0.14
+        },
+        "lookAt": {
+          "space": "site",
+          "x": 0.5,
+          "y": 1.3,
+          "z": 0.58
+        }
+      }
+    }
+  },
+  "workers": [
+    {
+      "id": "electrician",
+      "name": "Electrician",
+      "listLabel": "Electrician PPE",
+      "title": "Electrician PPE check",
+      "helmetColor": "blue",
+      "outfitColor": "orange",
+      "tool": "voltage_tester",
+      "workZone": "electrical_area",
+      "roleLabel": "Electrical inspector",
+      "position": {
+        "space": "site",
+        "x": 0.24,
+        "y": 0,
+        "z": 0.34
+      },
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "safety_glasses"
+      ],
+      "specialPPE": [
+        "insulated_gloves"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "safety_glasses",
+        "insulated_gloves"
+      ],
+      "steps": [
+        "Check that the panel approach is clear before energised work starts.",
+        "Confirm common site PPE is visible and fitted correctly.",
+        "Allow electrical inspection only when insulated gloves and eye protection are ready."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which extra PPE item is essential before this worker approaches the exterior panel?",
+          "options": [
+            {
+              "text": "Insulated gloves",
+              "correct": true
+            },
+            {
+              "text": "Knee pads",
+              "correct": false
+            },
+            {
+              "text": "Rain gear",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "Which route should this worker enter after the PPE check passes?",
+          "options": [
+            {
+              "text": "Electrical work zone",
+              "correct": true
+            },
+            {
+              "text": "Hot work area only",
+              "correct": false
+            },
+            {
+              "text": "No active zone",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "failMessage": "Electrical PPE is incomplete. Add insulated gloves and eye protection before entry."
+    },
+    {
+      "id": "scaffolder",
+      "name": "Scaffolder",
+      "listLabel": "Scaffolder PPE",
+      "title": "Scaffolder PPE check",
+      "helmetColor": "yellow",
+      "outfitColor": "yellow",
+      "tool": "radio",
+      "workZone": "general_site",
+      "roleLabel": "Scaffold route worker",
+      "position": {
+        "space": "site",
+        "x": 0.36,
+        "y": 0,
+        "z": 0.34
+      },
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves"
+      ],
+      "specialPPE": [
+        "safety_glasses",
+        "radio"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves",
+        "safety_glasses"
+      ],
+      "steps": [
+        "Confirm the worker can communicate with the scaffold crew.",
+        "Verify common site PPE is visible before platform access.",
+        "Release the worker only after gloves and eye protection are ready."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which PPE item helps this worker handle scaffold components safely?",
+          "options": [
+            {
+              "text": "Work gloves",
+              "correct": true
+            },
+            {
+              "text": "Welding apron",
+              "correct": false
+            },
+            {
+              "text": "Respirator",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "failMessage": "Scaffold route PPE is incomplete. Gloves and eye protection are still missing."
+    },
+    {
+      "id": "welder",
+      "name": "Welder",
+      "listLabel": "Welder PPE",
+      "title": "Welder PPE check",
+      "helmetColor": "red",
+      "outfitColor": "orange",
+      "tool": "welding_torch",
+      "workZone": "hot_work_area",
+      "roleLabel": "Hot work operator",
+      "position": {
+        "space": "site",
+        "x": 0.48,
+        "y": 0,
+        "z": 0.34
+      },
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots"
+      ],
+      "specialPPE": [
+        "welding_helmet",
+        "heat_resistant_gloves",
+        "welding_apron"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "welding_helmet",
+        "heat_resistant_gloves",
+        "welding_apron"
+      ],
+      "steps": [
+        "Check that the hot work zone is isolated before the task begins.",
+        "Confirm the common site PPE is complete.",
+        "Allow the worker into the route only when the face and hand protection for hot work is ready."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which PPE item should never be missing for this worker?",
+          "options": [
+            {
+              "text": "Welding helmet",
+              "correct": true
+            },
+            {
+              "text": "Knee pads",
+              "correct": false
+            },
+            {
+              "text": "Disposable mask",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "failMessage": "Hot work PPE is incomplete. Add the welding helmet, gloves, and apron first."
+    },
+    {
+      "id": "laborer",
+      "name": "Laborer",
+      "listLabel": "Laborer PPE",
+      "title": "General laborer PPE check",
+      "helmetColor": "white",
+      "outfitColor": "blue",
+      "tool": "shovel",
+      "workZone": "general_site",
+      "roleLabel": "General exterior worker",
+      "position": {
+        "space": "site",
+        "x": 0.6,
+        "y": 0,
+        "z": 0.34
+      },
+      "basicPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves"
+      ],
+      "specialPPE": [
+        "safety_glasses"
+      ],
+      "requiredPPE": [
+        "hard_hat",
+        "high_visibility_vest",
+        "safety_boots",
+        "gloves",
+        "safety_glasses"
+      ],
+      "steps": [
+        "Confirm the worker is ready for material handling and cleanup.",
+        "Verify the common site PPE is present and visible.",
+        "Only release the worker when hand and eye protection are in place."
+      ],
+      "quizRounds": [
+        {
+          "prompt": "Which PPE pair best supports cleanup work around scattered material?",
+          "options": [
+            {
+              "text": "Gloves and safety glasses",
+              "correct": true
+            },
+            {
+              "text": "Welding helmet and apron",
+              "correct": false
+            },
+            {
+              "text": "Radio and rain gear",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "failMessage": "Cleanup-route PPE is incomplete. Add gloves and safety glasses before entry."
+    }
+  ],
+  "hazards": [
+    {
+      "id": "exterior-ladder-drill",
+      "zoneId": "exterior",
+      "title": "Worker drilling from an unstable ladder",
+      "listLabel": "Ladder drilling setup",
+      "category": "ladders",
+      "severity": "High",
+      "subtype": "one_hand_drilling_on_ladder",
+      "position": {
+        "space": "site",
+        "x": 0.78,
+        "y": 0.1,
+        "z": 0.56
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.45,
+        "z": 0
+      },
+      "observation": "A worker is drilling while standing on a ladder instead of using a stable working platform.",
+      "risk": "Loss of three-point contact can cause a fall, dropped tools, and impact injuries below.",
+      "oshaReason": "Ladder work needs stable access, controlled body position, and restricted exposure below the task.",
+      "controlSteps": [
+        "Stop the task and keep others clear of the ladder base.",
+        "Move the worker onto a stable platform or scaffold designed for drilling work.",
+        "Secure the tool setup and restore a compliant access method before restarting the job."
+      ],
+      "quizPrompt": "What is the safest first action for this ladder task?",
+      "quizOptions": [
+        "Stop the task and keep others clear of the ladder base.",
+        "Tell the worker to grip the ladder harder and keep drilling.",
+        "Add gloves and continue from the same ladder rung.",
+        "Keep the area open because the worker is already almost finished."
+      ],
+      "correctOption": "Stop the task and keep others clear of the ladder base.",
+      "wrongFeedback": "Do not rely on balance, speed, or PPE alone. The task needs a stable work platform first.",
+      "learningNote": "Work at height is safer when the platform matches the task. Drilling should not be done from an unstable ladder.",
+      "resourceUrl": "https://www.osha.gov/fall-protection/construction"
+    },
+    {
+      "id": "exterior-scaffold-platform",
+      "zoneId": "exterior",
+      "title": "Exterior scaffold with incomplete platform protection",
+      "listLabel": "Scaffold platform gap",
+      "category": "scaffolding",
+      "severity": "High",
+      "subtype": "scaffold",
+      "position": {
+        "space": "site",
+        "x": 0.18,
+        "y": 0.1,
+        "z": 0.58
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.5,
+        "z": 0
+      },
+      "observation": "The exterior scaffold route shows an incomplete platform and poor edge protection for workers above ground level.",
+      "risk": "A missing plank or guardrail can lead to a fall from height or a dropped-material incident.",
+      "oshaReason": "Scaffold platforms must be complete, stable, and protected before workers climb or operate from them.",
+      "controlSteps": [
+        "Restrict scaffold access and warn nearby workers immediately.",
+        "Rebuild the missing platform and edge protection using a competent scaffold crew.",
+        "Inspect and tag the scaffold safe before returning it to service."
+      ],
+      "quizPrompt": "What should happen first when a scaffold platform is incomplete?",
+      "quizOptions": [
+        "Restrict scaffold access and warn nearby workers immediately.",
+        "Use the scaffold carefully with extra PPE for one short task.",
+        "Carry materials onto the platform before repairs start.",
+        "Ignore the gap because the frame is still standing."
+      ],
+      "correctOption": "Restrict scaffold access and warn nearby workers immediately.",
+      "wrongFeedback": "A scaffold stays out of service until the platform and edge protection are restored and inspected.",
+      "learningNote": "Scaffolds are safe only after the structure, platform, and edge controls are all complete.",
+      "resourceUrl": "https://www.osha.gov/etools/scaffolding"
+    },
+    {
+      "id": "exterior-open-panel",
+      "zoneId": "exterior",
+      "title": "Open exterior distribution panel in the work route",
+      "listLabel": "Open electrical panel",
+      "category": "electrical",
+      "severity": "High",
+      "subtype": "open_distribution_panel",
+      "position": {
+        "space": "site",
+        "x": 0.68,
+        "y": 0.1,
+        "z": 0.48
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.45,
+        "z": 0
+      },
+      "observation": "An electrical panel is open along the exterior route where passing workers can approach exposed components.",
+      "risk": "Workers face electric shock, arc flash, and fire risk if the exposed panel stays accessible.",
+      "oshaReason": "Energised electrical hazards must be isolated and guarded before the route is reopened.",
+      "controlSteps": [
+        "Keep workers back and control access to the panel zone.",
+        "De-energize and lock out the circuit using site procedures.",
+        "Have a qualified person close, secure, and verify the panel before reopening the route."
+      ],
+      "quizPrompt": "What is the safest first action for this open panel?",
+      "quizOptions": [
+        "Keep workers back and control access to the panel zone.",
+        "Close the panel door quickly while it remains energized.",
+        "Put on gloves and continue working beside it.",
+        "Store more material near the panel until the electrician arrives."
+      ],
+      "correctOption": "Keep workers back and control access to the panel zone.",
+      "wrongFeedback": "Do not touch exposed electrical equipment or continue working beside it before isolation and guarding are complete.",
+      "learningNote": "Electrical controls start with de-energizing and guarding. PPE supports the task but does not replace source isolation.",
+      "resourceUrl": "https://www.osha.gov/electrical"
+    },
+    {
+      "id": "exterior-spill-route",
+      "zoneId": "exterior",
+      "title": "Wet spill on the exterior walking route",
+      "listLabel": "Exterior spill area",
+      "category": "housekeeping",
+      "severity": "Medium",
+      "subtype": "spill",
+      "position": {
+        "space": "site",
+        "x": 0.56,
+        "y": 0.05,
+        "z": 0.62
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0
+      },
+      "observation": "A spill remains on a main exterior walking route where workers are carrying tools and materials.",
+      "risk": "The slick surface increases the chance of slips, dropped loads, and secondary struck-by injuries.",
+      "oshaReason": "Walking routes must stay controlled, clean, and clearly separated from contamination until the surface is restored.",
+      "controlSteps": [
+        "Isolate the walking route and warn workers away from the spill.",
+        "Clean the contamination with the correct method and absorbent materials.",
+        "Reopen the route only after the surface is dry and safe to use."
+      ],
+      "quizPrompt": "What is the safest first action for this spill?",
+      "quizOptions": [
+        "Isolate the walking route and warn workers away from the spill.",
+        "Walk through it carefully because the route is short.",
+        "Add PPE only and leave the spill in place.",
+        "Cover the spill with loose material and keep the path open."
+      ],
+      "correctOption": "Isolate the walking route and warn workers away from the spill.",
+      "wrongFeedback": "Housekeeping hazards are controlled by isolating the route and removing the source, not by asking workers to step around it.",
+      "learningNote": "A safe route is restored only after the contamination is removed and the surface is dry.",
+      "resourceUrl": "https://www.osha.gov/etools/construction/"
+    },
+    {
+      "id": "exterior-material-storage",
+      "zoneId": "exterior",
+      "title": "Stored materials blocking the exterior work path",
+      "listLabel": "Material storage clutter",
+      "category": "material storage",
+      "severity": "Medium",
+      "subtype": "material_clutter",
+      "position": {
+        "space": "site",
+        "x": 0.44,
+        "y": 0.1,
+        "z": 0.66
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.35,
+        "z": 0
+      },
+      "observation": "Pallets and materials are stacked inside the active exterior route instead of a controlled storage area.",
+      "risk": "Blocked access can cause trips, unstable lifting, and delayed emergency movement across the site.",
+      "oshaReason": "Material staging must stay stable, separated from travel routes, and organized to prevent struck-by and trip hazards.",
+      "controlSteps": [
+        "Hold movement through the blocked path and identify a safe alternate route.",
+        "Re-stage the materials into a stable storage area away from the work path.",
+        "Check clearances and housekeeping before reopening the route."
+      ],
+      "quizPrompt": "What is the safest first action for blocked material storage?",
+      "quizOptions": [
+        "Hold movement through the blocked path and identify a safe alternate route.",
+        "Leave the stack in place and ask workers to squeeze past it.",
+        "Add more material to the same pallet because it is already there.",
+        "Use PPE only and keep the route open."
+      ],
+      "correctOption": "Hold movement through the blocked path and identify a safe alternate route.",
+      "wrongFeedback": "Material storage must move out of the active route before the area is safe again.",
+      "learningNote": "Good staging protects both access and handling safety. The route must stay clear before work continues.",
+      "resourceUrl": "https://www.osha.gov/etools/electrical-contractors/materials-handling/staging"
+    },
+    {
+      "id": "exterior-wall-damage",
+      "zoneId": "exterior",
+      "title": "Damaged exterior wall section above the work strip",
+      "listLabel": "Damaged wall section",
+      "category": "struck-by",
+      "severity": "High",
+      "subtype": "wall_damage",
+      "position": {
+        "space": "site",
+        "x": 0.32,
+        "y": 0.1,
+        "z": 0.54
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.5,
+        "z": 0
+      },
+      "observation": "An exterior wall section shows visible damage above a path where workers continue to pass and work below.",
+      "risk": "Loose material can fall or the wall can deteriorate further, causing struck-by injuries in the occupied area below.",
+      "oshaReason": "Structural damage must be isolated and assessed before workers remain inside the drop zone.",
+      "controlSteps": [
+        "Stop access below the damaged wall and barricade the drop zone.",
+        "Call a competent person to inspect the structural condition and define repairs.",
+        "Repair or shore the area and confirm it is safe before work resumes below."
+      ],
+      "quizPrompt": "What is the safest first action for this damaged wall?",
+      "quizOptions": [
+        "Stop access below the damaged wall and barricade the drop zone.",
+        "Keep working below it while watching for falling material.",
+        "Put on more PPE and continue using the route.",
+        "Store tools directly under the damaged section for convenience."
+      ],
+      "correctOption": "Stop access below the damaged wall and barricade the drop zone.",
+      "wrongFeedback": "Damaged structural areas must be isolated immediately. Workers should not stay in the drop zone while the wall remains unstable.",
+      "learningNote": "Source control comes first: isolate the area, inspect it, and repair it before reopening the route.",
+      "resourceUrl": "https://www.osha.gov/etools/construction/struck-by/"
+    },
+    {
+      "id": "exterior-shovel-distraction",
+      "zoneId": "exterior",
+      "title": "Workers talking while equipment moves nearby",
+      "listLabel": "Shovel / distracted crew hazard",
+      "category": "struck-by",
+      "severity": "High",
+      "subtype": "distracted_workers_near_moving_equipment",
+      "position": {
+        "space": "site",
+        "x": 0.62,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 1.35,
+        "z": 0
+      },
+      "observation": "Two workers are talking beside a shovel while another operator can move the equipment into their path without a clear signal.",
+      "risk": "Distracted workers may step into the swing path and be struck by moving equipment or the shovel blade.",
+      "oshaReason": "Equipment movement zones need spotters, clear communication, and separation from casual conversation areas.",
+      "controlSteps": [
+        "Stop the moving equipment and call a time-out before anyone steps into the swing path.",
+        "Separate the conversation zone from the equipment travel route with barricades or spotters.",
+        "Confirm the operator sees all workers and gets an all-clear before moving the shovel again.",
+        "Resume work only after the route is clear and everyone knows the equipment may move."
+      ],
+      "quizPrompt": "What is the safest first action when workers are talking beside moving equipment?",
+      "quizOptions": [
+        "Stop the moving equipment and call a time-out before anyone steps into the swing path.",
+        "Let them finish talking because the move is short.",
+        "Add gloves and continue moving the shovel slowly.",
+        "Wave from a distance instead of stopping the equipment."
+      ],
+      "correctOption": "Stop the moving equipment and call a time-out before anyone steps into the swing path.",
+      "wrongFeedback": "Struck-by risk is controlled by stopping movement and separating people from the equipment path, not by PPE alone.",
+      "learningNote": "Casual conversation beside mobile equipment is a common struck-by setup. Stop movement first, then re-establish a clear signal and path.",
+      "resourceUrl": "https://www.osha.gov/etools/construction/struck-by/"
+    },
+    {
+      "id": "exterior-open-edge-railing",
+      "zoneId": "exterior",
+      "title": "Upper-floor railing without floor slab",
+      "listLabel": "Open edge - missing slab deck",
+      "category": "structural",
+      "severity": "High",
+      "subtype": "slab_gap",
+      "position": {
+        "space": "bounds",
+        "x": 0.72,
+        "y": 3.2,
+        "z": 0.48
+      },
+      "markerOffset": {
+        "x": 0,
+        "y": 0.4,
+        "z": 0
+      },
+      "observation": "A guardrail is present on an upper level but the floor slab or deck is missing beneath the open side.",
+      "risk": "Workers can lean on the rail or step through the void and fall from height.",
+      "oshaReason": "Open edges at height require a complete floor deck or equivalent fall protection before work continues.",
+      "controlSteps": [
+        "Stop work at the open edge and keep workers back from the unprotected side.",
+        "Install temporary guardrails, toe boards, or a rated floor deck before anyone leans on the rail.",
+        "Have a competent person inspect the edge and confirm a complete slab or cover is in place.",
+        "Reopen the area only after the missing deck and fall protection are restored."
+      ],
+      "quizPrompt": "What is the safest first action at an upper-floor railing with no slab beneath?",
+      "quizOptions": [
+        "Stop work at the open edge and keep workers back from the unprotected side.",
+        "Use the railing for balance while crossing the gap.",
+        "Add PPE only and continue along the edge.",
+        "Mark the rail with tape and keep the route open."
+      ],
+      "correctOption": "Stop work at the open edge and keep workers back from the unprotected side.",
+      "wrongFeedback": "A railing without a deck is still an open edge. Isolate the area and restore the floor or cover before work resumes.",
+      "learningNote": "Guardrails do not replace a missing floor deck. The void must be covered or the area restricted until fall protection is complete.",
+      "resourceUrl": "https://www.osha.gov/fall-protection/construction"
+    }
+  ]
+}
